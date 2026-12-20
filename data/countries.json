@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "source": "Approximate positions distilled from Erin Meyer (The Culture Map, 2014 scale charts), Geert Hofstede Insights country scores, GLOBE cluster research, and Richard Lewis culture-type model. Values are directional approximations for orientation, not precise measurements. Countries marked extrapolated=true are not in the original published sets and are positioned from their GLOBE cluster neighbours by the plugin authors.",
+    "source": "Scale positions and value bands are the plugin authors' own approximate estimates, informed by published cross-cultural research (Meyer, GLOBE, Lewis, and value-dimension literature) and practitioner field work. They are directional orientation, not measurement, and do not reproduce any proprietary country scores. Countries marked extrapolated=true are positioned from their GLOBE cluster neighbours by the plugin authors. Not affiliated with or endorsed by Erin Meyer, Hofstede Insights, the GLOBE project, or Richard Lewis Communications.",
     "scales": {
       "meyer": {
         "comm": "Communicating: 0=low-context (explicit, precise) 100=high-context (implicit, layered)",
@@ -12,9 +12,14 @@
         "sched": "Scheduling: 0=linear-time (agenda, punctuality) 100=flexible-time (relationships > clock)",
         "pers": "Persuading: 0=applications-first (conclusion up front) 100=principles-first (theory before application)"
       },
-      "hofstede": {
-        "pdi": "Power Distance", "idv": "Individualism", "mas": "Motivation towards Achievement and Success (masculinity)",
-        "uai": "Uncertainty Avoidance", "lto": "Long-Term Orientation", "ivr": "Indulgence vs Restraint"
+      "value_bands": {
+        "_levels": "1=very low, 2=low, 3=medium, 4=high, 5=very high (authors' estimate)",
+        "hierarchy": "Acceptance of hierarchy and status distance",
+        "individualism": "Individual vs group/family orientation",
+        "achievement": "Competition and achievement drive vs consensus and care",
+        "uncertainty": "Preference for rules, structure and certainty",
+        "long_term": "Long-term, pragmatic orientation vs short-term, tradition-anchored",
+        "indulgence": "Freedom to enjoy life vs restraint by social norms"
       }
     }
   },
@@ -22,11 +27,11 @@
     "United States": {
       "region": "anglo", "globe_cluster": "Anglo", "lewis": "linear-active",
       "meyer": {"comm": 55, "eval": 45, "lead": 25, "decide": 60, "trust": 25, "dis": 30, "sched": 30, "pers": 15},
-      "hofstede": {"pdi": 40, "idv": 91, "mas": 62, "uai": 46, "lto": 26, "ivr": 68},
+      "value_bands": {"hierarchy": 2, "individualism": 5, "achievement": 4, "uncertainty": 3, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Trust is task-based: competence, punctual delivery and follow-through build credit faster than dinners.",
         "'How are you?' is a greeting, not a question; 'let's do lunch' is a friendly close, not always an invite.",
-        "Get to the point fast: conclusion first, then support (most applications-first culture on earth).",
+        "Get to the point fast: conclusion first, then support (among the most applications-first cultures).",
         "Positive framing expected: package criticism as 'opportunities'; blunt negativity reads as hostility.",
         "Decisions come fast and are revisited just as fast — a signed agreement can be reopened by a new VP.",
         "Litigation mindset: the written contract is the relationship's boundary."
@@ -35,7 +40,7 @@
     "Canada": {
       "region": "anglo", "globe_cluster": "Anglo", "lewis": "linear-active",
       "meyer": {"comm": 55, "eval": 45, "lead": 25, "decide": 50, "trust": 28, "dis": 35, "sched": 30, "pers": 20},
-      "hofstede": {"pdi": 39, "idv": 80, "mas": 52, "uai": 48, "lto": 36, "ivr": 68},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 3, "uncertainty": 3, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Softer than the US on disagreement: upgraders and hedges ('perhaps', 'maybe we could') precede criticism.",
         "Quebec behaves closer to Latin Europe: more relationship-oriented, longer lunches, more rhetorical flair.",
@@ -46,7 +51,7 @@
     "United Kingdom": {
       "region": "anglo", "globe_cluster": "Anglo", "lewis": "linear-active",
       "meyer": {"comm": 60, "eval": 55, "lead": 30, "decide": 55, "trust": 30, "dis": 40, "sched": 35, "pers": 25},
-      "hofstede": {"pdi": 35, "idv": 89, "mas": 66, "uai": 35, "lto": 51, "ivr": 69},
+      "value_bands": {"hierarchy": 2, "individualism": 5, "achievement": 4, "uncertainty": 2, "long_term": 3, "indulgence": 4},
       "highlights": [
         "High-context irony and understatement: 'quite good' may mean excellent; 'a bit of a problem' may mean disaster.",
         "Indirect negative feedback via British humour and euphemism — decode the joke before responding literally.",
@@ -58,7 +63,7 @@
     "Ireland": {
       "region": "anglo", "globe_cluster": "Anglo", "lewis": "linear-active",
       "meyer": {"comm": 60, "eval": 55, "lead": 30, "decide": 50, "trust": 40, "dis": 45, "sched": 40, "pers": 35},
-      "hofstede": {"pdi": 28, "idv": 70, "mas": 68, "uai": 35, "lto": 24, "ivr": 65},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 4, "uncertainty": 2, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Storytelling and humour open meetings; skip the small talk and you seem cold, not efficient.",
         "More relationship-driven than the UK: the pub conversation is part of the deal, not a distraction.",
@@ -68,7 +73,7 @@
     "Australia": {
       "region": "anglo", "globe_cluster": "Anglo", "lewis": "linear-active",
       "meyer": {"comm": 30, "eval": 40, "lead": 20, "decide": 50, "trust": 25, "dis": 30, "sched": 30, "pers": 18},
-      "hofstede": {"pdi": 38, "idv": 90, "mas": 61, "uai": 51, "lto": 21, "ivr": 71},
+      "value_bands": {"hierarchy": 2, "individualism": 5, "achievement": 4, "uncertainty": 3, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Most egalitarian business culture: first names immediately, 'tall poppy' disdain for self-importance.",
         "Direct, plain language; mock-modesty and self-deprecating humour earn trust, polish reads as waffle.",
@@ -78,7 +83,7 @@
     "New Zealand": {
       "region": "anglo", "globe_cluster": "Anglo", "lewis": "linear-active",
       "meyer": {"comm": 35, "eval": 42, "lead": 20, "decide": 50, "trust": 25, "dis": 30, "sched": 30, "pers": 18},
-      "hofstede": {"pdi": 22, "idv": 79, "mas": 58, "uai": 49, "lto": 33, "ivr": 75},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 3, "uncertainty": 3, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Like Australia but quieter and more consensual; consult stakeholders before announcing.",
         "Maori protocols may open formal events — stand when welcomed, never speak over a mihi.",
@@ -88,7 +93,7 @@
     "France": {
       "region": "latin-europe", "globe_cluster": "Latin Europe", "lewis": "linear-active",
       "meyer": {"comm": 70, "eval": 65, "lead": 55, "decide": 70, "trust": 50, "dis": 45, "sched": 55, "pers": 85},
-      "hofstede": {"pdi": 68, "idv": 71, "mas": 43, "uai": 86, "lto": 63, "ivr": 48},
+      "value_bands": {"hierarchy": 4, "individualism": 4, "achievement": 3, "uncertainty": 5, "long_term": 4, "indulgence": 3},
       "highlights": [
         "Most principles-first persuaders in the West: method, logic and theory before conclusions — or you look lightweight.",
         "Debate is intellectually valued; challenging your argument is respect, not attack.",
@@ -100,7 +105,7 @@
     "Belgium": {
       "region": "latin-europe", "globe_cluster": "Latin Europe", "lewis": "multi-active",
       "meyer": {"comm": 65, "eval": 60, "lead": 45, "decide": 55, "trust": 45, "dis": 50, "sched": 40, "pers": 65},
-      "hofstede": {"pdi": 65, "idv": 75, "mas": 54, "uai": 94, "lto": 82, "ivr": 57},
+      "value_bands": {"hierarchy": 4, "individualism": 4, "achievement": 3, "uncertainty": 5, "long_term": 5, "indulgence": 3},
       "highlights": [
         "Split personality: Flanders leans Dutch (low-context, consensus), Wallonia leans French (hierarchical, rhetorical).",
         "High uncertainty avoidance: bring structure, written follow-ups, and don't improvise the agenda.",
@@ -110,7 +115,7 @@
     "Italy": {
       "region": "latin-europe", "globe_cluster": "Latin Europe", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 70, "lead": 60, "decide": 65, "trust": 65, "dis": 45, "sched": 70, "pers": 65},
-      "hofstede": {"pdi": 50, "idv": 76, "mas": 70, "uai": 75, "lto": 61, "ivr": 30},
+      "value_bands": {"hierarchy": 3, "individualism": 4, "achievement": 4, "uncertainty": 4, "long_term": 4, "indulgence": 2},
       "highlights": [
         "Relationships and bella figura first: who you are and how you present carries the deal.",
         "Flexible time: meetings start late, run long, and interrupt each other — that is engagement, not chaos.",
@@ -121,7 +126,7 @@
     "Spain": {
       "region": "latin-europe", "globe_cluster": "Latin Europe", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 70, "lead": 60, "decide": 60, "trust": 65, "dis": 50, "sched": 72, "pers": 60},
-      "hofstede": {"pdi": 57, "idv": 51, "mas": 42, "uai": 86, "lto": 48, "ivr": 44},
+      "value_bands": {"hierarchy": 3, "individualism": 3, "achievement": 3, "uncertainty": 5, "long_term": 3, "indulgence": 3},
       "highlights": [
         "Personal relationship is the deal's engine: invest in sobremesa (the long table conversation after lunch).",
         "Hierarchy with a human face: the senior person decides, but charm opens the door.",
@@ -132,9 +137,9 @@
     "Portugal": {
       "region": "latin-europe", "globe_cluster": "Latin Europe", "lewis": "multi-active",
       "meyer": {"comm": 70, "eval": 68, "lead": 60, "decide": 60, "trust": 65, "dis": 55, "sched": 70, "pers": 62},
-      "hofstede": {"pdi": 63, "idv": 27, "mas": 31, "uai": 104, "lto": 28, "ivr": 33},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 2, "uncertainty": 5, "long_term": 2, "indulgence": 2},
       "highlights": [
-        "Among the world's highest uncertainty-avoidance: detail the plan, the contract, the contingencies.",
+        "Very strong preference for certainty: detail the plan, the contract, the contingencies.",
         "Relationship-first and formal: titles (Doutor), patience, and family references build standing.",
         "Group harmony over confrontation; a polite 'let's study it' can be a soft no."
       ]
@@ -142,9 +147,9 @@
     "Greece": {
       "region": "latin-europe", "globe_cluster": "Latin Europe", "lewis": "multi-active",
       "meyer": {"comm": 78, "eval": 72, "lead": 65, "decide": 65, "trust": 70, "dis": 50, "sched": 75, "pers": 65},
-      "hofstede": {"pdi": 60, "idv": 35, "mas": 57, "uai": 112, "lto": 45, "ivr": 50},
+      "value_bands": {"hierarchy": 3, "individualism": 2, "achievement": 3, "uncertainty": 5, "long_term": 3, "indulgence": 3},
       "highlights": [
-        "Highest recorded uncertainty avoidance: reduce risk on paper and in person, repeatedly.",
+        "Very strong preference for certainty: reduce risk on paper and in person, repeatedly.",
         "High-context, personal networks (gnosi) open doors that formal channels never will.",
         "Lively interruption = interest; a silent Greek meeting is a failed one."
       ]
@@ -152,7 +157,7 @@
     "Germany": {
       "region": "germanic", "globe_cluster": "Germanic Europe", "lewis": "linear-active",
       "meyer": {"comm": 25, "eval": 20, "lead": 25, "decide": 40, "trust": 25, "dis": 30, "sched": 10, "pers": 75},
-      "hofstede": {"pdi": 35, "idv": 67, "mas": 66, "uai": 65, "lto": 83, "ivr": 40},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 4, "uncertainty": 4, "long_term": 5, "indulgence": 2},
       "highlights": [
         "Most low-context communicators in the West: say exactly what you mean; euphemism reads as evasion.",
         "Direct negative feedback is professional, not personal — do not soften, do not take offence.",
@@ -165,7 +170,7 @@
     "Switzerland": {
       "region": "germanic", "globe_cluster": "Germanic Europe", "lewis": "linear-active",
       "meyer": {"comm": 25, "eval": 30, "lead": 30, "decide": 40, "trust": 25, "dis": 35, "sched": 10, "pers": 70},
-      "hofstede": {"pdi": 34, "idv": 68, "mas": 70, "uai": 58, "lto": 74, "ivr": 56},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 4, "uncertainty": 3, "long_term": 4, "indulgence": 3},
       "highlights": [
         "Punctuality is a moral value; late = disrespect, call ahead the moment you know.",
         "Consensus across stakeholders before any announcement — surprise is a breach of process.",
@@ -176,9 +181,9 @@
     "Austria": {
       "region": "germanic", "globe_cluster": "Germanic Europe", "lewis": "linear-active",
       "meyer": {"comm": 45, "eval": 50, "lead": 50, "decide": 55, "trust": 45, "dis": 45, "sched": 40, "pers": 72},
-      "hofstede": {"pdi": 11, "idv": 55, "mas": 79, "uai": 70, "lto": 60, "ivr": 53},
+      "value_bands": {"hierarchy": 1, "individualism": 3, "achievement": 4, "uncertainty": 4, "long_term": 3, "indulgence": 3},
       "highlights": [
-        "Formal and title-proud (Herr Doktor) despite low power distance scores — hierarchy is ceremonial and real.",
+        "Formal and title-proud (Herr Doktor) despite a flat-hierarchy reputation — hierarchy is ceremonial and real.",
         "More hierarchical and formal than Germany in manner; more consensual in structure.",
         "Respect competence and order; small talk is thin, get to substance."
       ]
@@ -186,7 +191,7 @@
     "Netherlands": {
       "region": "germanic", "globe_cluster": "Germanic Europe", "lewis": "linear-active",
       "meyer": {"comm": 20, "eval": 15, "lead": 15, "decide": 35, "trust": 20, "dis": 25, "sched": 20, "pers": 25},
-      "hofstede": {"pdi": 38, "idv": 80, "mas": 14, "uai": 53, "lto": 44, "ivr": 68},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 1, "uncertainty": 3, "long_term": 3, "indulgence": 4},
       "highlights": [
         "Bluntest feedback culture in the world: Dutch directness is candour, not rudeness — answer in kind.",
         "Most egalitarian: everyone's view is heard regardless of rank; the junior engineer may shoot down your CTO.",
@@ -199,7 +204,7 @@
     "Sweden": {
       "region": "nordic", "globe_cluster": "Nordic Europe", "lewis": "linear-active",
       "meyer": {"comm": 40, "eval": 50, "lead": 15, "decide": 25, "trust": 25, "dis": 30, "sched": 15, "pers": 55},
-      "hofstede": {"pdi": 31, "idv": 71, "mas": 5, "uai": 29, "lto": 53, "ivr": 78},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 1, "uncertainty": 2, "long_term": 3, "indulgence": 4},
       "highlights": [
         "Extreme consensus (samförstånd): decisions take many meetings but are then bulletproof — never force a vote early.",
         "Flat hierarchy: the boss is a coordinator, not a commander; address everyone as equal.",
@@ -211,7 +216,7 @@
     "Norway": {
       "region": "nordic", "globe_cluster": "Nordic Europe", "lewis": "linear-active",
       "meyer": {"comm": 35, "eval": 50, "lead": 18, "decide": 30, "trust": 25, "dis": 30, "sched": 15, "pers": 55},
-      "hofstede": {"pdi": 31, "idv": 69, "mas": 8, "uai": 50, "lto": 44, "ivr": 55},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 1, "uncertainty": 3, "long_term": 3, "indulgence": 3},
       "highlights": [
         "Like Sweden but more direct and less ceremonially consensus-bound; friluftsliv small talk (cabin, ski) earns warmth.",
         "Understatement and egalitarianism; titles are almost never used.",
@@ -221,9 +226,9 @@
     "Denmark": {
       "region": "nordic", "globe_cluster": "Nordic Europe", "lewis": "linear-active",
       "meyer": {"comm": 40, "eval": 50, "lead": 20, "decide": 30, "trust": 25, "dis": 30, "sched": 15, "pers": 55},
-      "hofstede": {"pdi": 18, "idv": 74, "mas": 16, "uai": 23, "lto": 35, "ivr": 70},
+      "value_bands": {"hierarchy": 1, "individualism": 4, "achievement": 1, "uncertainty": 2, "long_term": 2, "indulgence": 4},
       "highlights": [
-        "Lowest uncertainty avoidance + low hierarchy: improvise, pilot, iterate — heavy planning reads as insecurity.",
+        "Comfortable with uncertainty + low hierarchy: improvise, pilot, iterate — heavy planning reads as insecurity.",
         "Hygge atmosphere in meetings: informal, humorous, first names, but decisions still go through consensus.",
         "Humour is dry and pervasive; being able to take a joke is a trust signal."
       ]
@@ -231,7 +236,7 @@
     "Finland": {
       "region": "nordic", "globe_cluster": "Nordic Europe", "lewis": "linear-active",
       "meyer": {"comm": 45, "eval": 55, "lead": 22, "decide": 30, "trust": 25, "dis": 35, "sched": 15, "pers": 60},
-      "hofstede": {"pdi": 33, "idv": 63, "mas": 26, "uai": 59, "lto": 38, "ivr": 57},
+      "value_bands": {"hierarchy": 2, "individualism": 4, "achievement": 2, "uncertainty": 3, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Silence is communication: Finns pause long before answering — fill it and you lose standing.",
         "Say what you mean, mean what you say: a Finn's 'maybe' is a real maybe, 'yes' is iron.",
@@ -242,7 +247,7 @@
     "Poland": {
       "region": "eastern-europe", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 60, "eval": 55, "lead": 55, "decide": 60, "trust": 60, "dis": 45, "sched": 50, "pers": 65},
-      "hofstede": {"pdi": 68, "idv": 60, "mas": 64, "uai": 93, "lto": 38, "ivr": 80},
+      "value_bands": {"hierarchy": 4, "individualism": 3, "achievement": 4, "uncertainty": 5, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Formal hierarchy with hospitality: respect titles, expect warmth once invited past the formality.",
         "High uncertainty avoidance: detailed contracts, contingency clauses, repeated written confirmation.",
@@ -252,7 +257,7 @@
     "Czechia": {
       "region": "eastern-europe", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 60, "eval": 55, "lead": 55, "decide": 60, "trust": 55, "dis": 50, "sched": 45, "pers": 65},
-      "hofstede": {"pdi": 57, "idv": 58, "mas": 57, "uai": 74, "lto": 70, "ivr": 29},
+      "value_bands": {"hierarchy": 3, "individualism": 3, "achievement": 3, "uncertainty": 4, "long_term": 4, "indulgence": 2},
       "highlights": [
         "Reserved until trust forms; initial formality and titles (pan/paní) are the entry ticket.",
         "Skepticism is a cultural default — a Czech 'no' said with irony may be negotiable; a warm 'yes' may not.",
@@ -262,17 +267,17 @@
     "Hungary": {
       "region": "eastern-europe", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 55, "eval": 55, "lead": 55, "decide": 60, "trust": 55, "dis": 50, "sched": 50, "pers": 68},
-      "hofstede": {"pdi": 46, "idv": 80, "mas": 88, "uai": 82, "lto": 50, "ivr": 31},
+      "value_bands": {"hierarchy": 3, "individualism": 4, "achievement": 5, "uncertainty": 5, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Pessimistic-precise communication: problems are stated first and plainly; optimism reads as naivety.",
         "Status-conscious and formal at the table, but proud of technical excellence — lead with expertise.",
-        "High uncertainty avoidance + high masculinity: strong plans, strong egos, hard bargaining."
+        "Strong preference for structure plus a competitive streak: expect firm plans and hard-nosed bargaining."
       ]
     },
     "Romania": {
       "region": "eastern-europe", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 70, "eval": 68, "lead": 65, "decide": 70, "trust": 65, "dis": 55, "sched": 60, "pers": 68},
-      "hofstede": {"pdi": 90, "idv": 30, "mas": 42, "uai": 90, "lto": 52, "ivr": 20},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 5, "long_term": 3, "indulgence": 1},
       "highlights": [
         "High power distance, relationship deals: the patron at the top decides; work the trusted introducer.",
         "High-context yes: agreement may mean 'I hear you' — confirm in writing through the hierarchy.",
@@ -282,7 +287,7 @@
     "Russia": {
       "region": "eastern-europe", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 65, "lead": 75, "decide": 80, "trust": 75, "dis": 55, "sched": 70, "pers": 72},
-      "hofstede": {"pdi": 93, "idv": 39, "mas": 36, "uai": 95, "lto": 81, "ivr": 20},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 2, "uncertainty": 5, "long_term": 5, "indulgence": 1},
       "highlights": [
         "Avtoritet rules: the senior person decides and being introduced to the right one is 80% of the deal.",
         "Trust is personal and slow: banquets, toasts and dacha invitations are the real negotiation.",
@@ -294,7 +299,7 @@
     "Turkey": {
       "region": "mena", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 78, "lead": 75, "decide": 78, "trust": 80, "dis": 70, "sched": 78, "pers": 65},
-      "hofstede": {"pdi": 66, "idv": 37, "mas": 45, "uai": 85, "lto": 46, "ivr": 49},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 5, "long_term": 3, "indulgence": 3},
       "highlights": [
         "Relationship-first: tea, meals and long personal talk precede business; rushing reads as disrespect.",
         "Hierarchical and status-aware: meet the decision-maker, honor the pecking order, dress well.",
@@ -305,7 +310,7 @@
     "Israel": {
       "region": "mena", "globe_cluster": "Eastern Europe", "lewis": "multi-active",
       "meyer": {"comm": 50, "eval": 35, "lead": 45, "decide": 60, "trust": 45, "dis": 15, "sched": 55, "pers": 50},
-      "hofstede": {"pdi": 13, "idv": 54, "mas": 47, "uai": 81, "lto": 38, "ivr": 37},
+      "value_bands": {"hierarchy": 1, "individualism": 3, "achievement": 3, "uncertainty": 5, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Dugri (straight talk): interruption, challenge and bluntness are engagement — the most confrontational debating culture.",
         "Chutzpah is admired; hierarchy is flat in practice (first names with the CEO), informal in dress.",
@@ -316,7 +321,7 @@
     "United Arab Emirates": {
       "region": "mena", "globe_cluster": "Middle East", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 80, "lead": 85, "decide": 85, "trust": 88, "dis": 80, "sched": 80, "pers": 60},
-      "hofstede": {"pdi": 90, "idv": 36, "mas": 50, "uai": 66},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 4, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Wasta (connections) is infrastructure: the right Emirati sponsor or introducer changes everything.",
         "Majlis protocol: coffee and extended courtesy talk open the meeting; never rush to the pitch.",
@@ -328,22 +333,22 @@
     "Saudi Arabia": {
       "region": "mena", "globe_cluster": "Middle East", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 80, "lead": 88, "decide": 88, "trust": 90, "dis": 85, "sched": 85, "pers": 60},
-      "hofstede": {"pdi": 95, "idv": 25, "mas": 60, "uai": 36, "lto": 36, "ivr": 16},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 2, "long_term": 2, "indulgence": 1},
       "highlights": [
-        "The senior prince/family decision-maker is the deal; everyone else is a channel to him.",
+        "The senior family decision-maker usually holds the deal; others often act as channels to that person.",
         "Majlis etiquette: accept dates and cardamom coffee (shake cup to decline refill), right hand only.",
         "Personal trust over paper: multiple visits, family inquiries, and patience are the price of entry.",
-        "Never ask about wives, never show sole of shoe, never rush — time is divine (insha'Allah semantics).",
+        "Avoid asking about wives, never show the sole of your shoe, and don't rush; 'insha'Allah' signals intent, so confirm dated commitments gently.",
         "Contracts flexible by design: terms are the start of a relationship, not its end."
       ]
     },
     "Egypt": {
       "region": "mena", "globe_cluster": "Middle East", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 82, "lead": 85, "decide": 85, "trust": 88, "dis": 82, "sched": 85, "pers": 60},
-      "hofstede": {"pdi": 80, "idv": 25, "mas": 45, "uai": 80, "lto": 7, "ivr": 4},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 4, "long_term": 1, "indulgence": 1},
       "highlights": [
-        "Baksheesh and wasta culture: every process has a human key; tips and intermediaries lubricate.",
-        "Extreme high-context: listen for what is unsaid; a direct refusal is almost never spoken.",
+        "Personal connections (wasta) carry real weight: a trusted introducer often moves things faster than formal channels. Keep every payment and favour within anti-corruption law (FCPA, UK Bribery Act, local statutes).",
+        "Strongly high-context: listen for what is unsaid; a direct refusal is rarely spoken.",
         "Politeness is lavish and commitments are soft — confirm everything in writing, gently, multiple times.",
         "Bargaining is a social ritual with warmth; the first price is an invitation to a conversation."
       ]
@@ -351,7 +356,7 @@
     "Nigeria": {
       "region": "subsaharan-africa", "globe_cluster": "Sub-Saharan Africa", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 72, "lead": 80, "decide": 82, "trust": 85, "dis": 75, "sched": 85, "pers": 55},
-      "hofstede": {"pdi": 80, "idv": 30, "mas": 60, "uai": 55, "lto": 13, "ivr": 84},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 3, "long_term": 1, "indulgence": 5},
       "highlights": [
         "Greeting ritual is the meeting: ask about family, health, journey — cutting it kills the deal.",
         "Titles, rank and age rule: address Doctor/Chief/Engineer properly; elders speak first.",
@@ -363,7 +368,7 @@
     "Kenya": {
       "region": "subsaharan-africa", "globe_cluster": "Sub-Saharan Africa", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 80, "decide": 80, "trust": 85, "dis": 78, "sched": 85, "pers": 55},
-      "hofstede": {"pdi": 70, "idv": 25, "mas": 40, "uai": 50, "lto": 9, "ivr": 40},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
         "Ubuntu ethos: identity is communal; decisions go through clan, church and community elders.",
         "Greeting hierarchy strictly observed — shake hands in order of seniority, two hands for elders.",
@@ -374,7 +379,7 @@
     "South Africa": {
       "region": "subsaharan-africa", "globe_cluster": "Sub-Saharan Africa", "lewis": "multi-active",
       "meyer": {"comm": 60, "eval": 55, "lead": 55, "decide": 60, "trust": 55, "dis": 55, "sched": 50, "pers": 50},
-      "hofstede": {"pdi": 49, "idv": 65, "mas": 63, "uai": 49, "lto": 34, "ivr": 63},
+      "value_bands": {"hierarchy": 3, "individualism": 4, "achievement": 4, "uncertainty": 3, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Two business cultures in one country: corporate English-speaking SA is Anglo-linear; township and traditional sectors are relationship-first and communal — read which room you are in.",
         "Ubuntu reconciliation etiquette: consult broadly, acknowledge history, never dismiss elders.",
@@ -385,7 +390,7 @@
     "Brazil": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 70, "lead": 70, "decide": 72, "trust": 82, "dis": 70, "sched": 85, "pers": 50},
-      "hofstede": {"pdi": 69, "idv": 38, "mas": 49, "uai": 76, "lto": 44, "ivr": 59},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 4, "long_term": 3, "indulgence": 3},
       "highlights": [
         "Jeitinho (improvised workaround) is a core skill: plans change, relationships absorb the shocks.",
         "Personal warmth is the deal: physical proximity, first names fast, personal questions early.",
@@ -397,7 +402,7 @@
     "Mexico": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 72, "lead": 75, "decide": 75, "trust": 80, "dis": 72, "sched": 82, "pers": 55},
-      "hofstede": {"pdi": 81, "idv": 30, "mas": 69, "uai": 82, "lto": 24, "ivr": 97},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 4, "uncertainty": 5, "long_term": 2, "indulgence": 5},
       "highlights": [
         "Personalismo: the person, not the company, is the deal — loyalty runs to individuals.",
         "Respect for hierarchy and titles (Licenciado, Ingeniero); the senior man's presence signals seriousness.",
@@ -409,7 +414,7 @@
     "Argentina": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 68, "lead": 65, "decide": 70, "trust": 75, "dis": 65, "sched": 80, "pers": 60},
-      "hofstede": {"pdi": 49, "idv": 46, "mas": 56, "uai": 86, "lto": 20, "ivr": 62},
+      "value_bands": {"hierarchy": 3, "individualism": 3, "achievement": 3, "uncertainty": 5, "long_term": 1, "indulgence": 4},
       "highlights": [
         "European-flavored Latin business culture: formal Spanish, style, and long meals matter.",
         "Status-conscious and rhetorical; arguments are won with elegance as much as data.",
@@ -420,7 +425,7 @@
     "Chile": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 70, "lead": 70, "decide": 72, "trust": 75, "dis": 70, "sched": 75, "pers": 55},
-      "hofstede": {"pdi": 63, "idv": 23, "mas": 28, "uai": 86, "lto": 31, "ivr": 68},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 2, "uncertainty": 5, "long_term": 2, "indulgence": 4},
       "highlights": [
         "Most formal and structured of LatAm: punctuality is respected, agendas followed, dress conservative.",
         "High uncertainty avoidance: bring documentation, references, guarantees.",
@@ -430,9 +435,9 @@
     "Colombia": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 78, "decide": 80, "trust": 85, "dis": 75, "sched": 85, "pers": 55},
-      "hofstede": {"pdi": 67, "idv": 13, "mas": 64, "uai": 80, "lto": 13, "ivr": 83},
+      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 4, "uncertainty": 4, "long_term": 1, "indulgence": 5},
       "highlights": [
-        "Among the most collectivist cultures on earth: the family/network IS the organization.",
+        "Strongly group-oriented: family and personal networks often function as the organization.",
         "Extroverted warmth, personal questions, small gifts — the relationship IS the contract early on.",
         "Face and harmony: indirect refusal culture; read enthusiasm carefully and re-confirm quietly.",
         "Titles and formality at first (Don/Doña), then rapid personal closeness."
@@ -441,7 +446,7 @@
     "Peru": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 78, "eval": 72, "lead": 75, "decide": 75, "trust": 80, "dis": 72, "sched": 82, "pers": 55},
-      "hofstede": {"pdi": 64, "idv": 16, "mas": 42, "uai": 87, "lto": 25, "ivr": 46},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 5, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Formal, hierarchical, relationship-first; the senior contact's blessing moves everything.",
         "High uncertainty avoidance: slow trust, detailed paper, repeated visits.",
@@ -451,7 +456,7 @@
     "China": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 80, "eval": 80, "lead": 80, "decide": 55, "trust": 85, "dis": 80, "sched": 60, "pers": 55},
-      "hofstede": {"pdi": 80, "idv": 20, "mas": 66, "uai": 30, "lto": 87, "ivr": 24},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 4, "uncertainty": 3, "long_term": 5, "indulgence": 2},
       "highlights": [
         "Mianzi (face) is the currency: never correct a Chinese counterpart in public, even factually.",
         "Guanxi (relational networks) is the operating system: banquets, favors and intermediaries precede terms.",
@@ -465,7 +470,7 @@
     "Hong Kong": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 80, "eval": 78, "lead": 78, "decide": 70, "trust": 72, "dis": 78, "sched": 60, "pers": 50},
-      "hofstede": {"pdi": 68, "idv": 25, "mas": 57, "uai": 29, "lto": 61, "ivr": 17},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 3, "long_term": 4, "indulgence": 1},
       "highlights": [
         "Chinese face-and-relationship core wrapped in Anglo deal speed: fastest contracts in the Sinosphere.",
         "Efficient, transactional surface over guanxi foundations — still relationship-gated underneath.",
@@ -475,7 +480,7 @@
     "Taiwan": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 82, "eval": 80, "lead": 80, "decide": 65, "trust": 78, "dis": 80, "sched": 60, "pers": 52},
-      "hofstede": {"pdi": 58, "idv": 17, "mas": 45, "uai": 69, "lto": 93, "ivr": 49},
+      "value_bands": {"hierarchy": 3, "individualism": 1, "achievement": 3, "uncertainty": 3, "long_term": 5, "indulgence": 3},
       "highlights": [
         "Softer, more indirect than mainland China: extra politeness layers, slower trust, deeper loyalty once won.",
         "Consensus plus hierarchy: the boss decides after quiet alignment; give face to every senior person present.",
@@ -485,9 +490,9 @@
     "Japan": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 90, "eval": 88, "lead": 72, "decide": 25, "trust": 70, "dis": 88, "sched": 15, "pers": 50},
-      "hofstede": {"pdi": 54, "idv": 46, "mas": 95, "uai": 92, "lto": 88, "ivr": 42},
+      "value_bands": {"hierarchy": 4, "individualism": 3, "achievement": 5, "uncertainty": 5, "long_term": 5, "indulgence": 3},
       "highlights": [
-        "Most consensual deciders on earth: nemawashi (root-binding) pre-aligns everyone — decisions are slow, execution instant, and a 'decided' thing never reopens.",
+        "Strongly consensus-driven: nemawashi (root-binding) pre-aligns everyone — decisions are slow, execution instant, and a 'decided' matter is rarely reopened.",
         "Extreme high-context: the air between words carries the message; silence after your proposal is processing, not rejection.",
         "Hierarchy is ceremonial and precise: meishi (card) exchange with two hands and a bow; seat order by seniority; never skip the visiting-card ritual.",
         "Indirect refusal vocabulary: 'it is difficult', 'we will consider', silence — push for a clear yes and you force a face-losing no.",
@@ -499,7 +504,7 @@
     "South Korea": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 85, "eval": 82, "lead": 82, "decide": 65, "trust": 75, "dis": 85, "sched": 50, "pers": 55},
-      "hofstede": {"pdi": 60, "idv": 18, "mas": 39, "uai": 85, "lto": 100, "ivr": 29},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 5, "long_term": 5, "indulgence": 2},
       "highlights": [
         "Fastest-moving Confucian culture: ppali-ppali (hurry-hurry) pace inside a steep hierarchy — decisions come quicker than Japan, with less consensus depth.",
         "Kibun (mood/face) management: keep the atmosphere harmonious; causing a senior to lose face is fatal.",
@@ -511,7 +516,7 @@
     "India": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 75, "lead": 82, "decide": 78, "trust": 80, "dis": 75, "sched": 78, "pers": 55},
-      "hofstede": {"pdi": 77, "idv": 48, "mas": 56, "uai": 40, "lto": 51, "ivr": 26},
+      "value_bands": {"hierarchy": 5, "individualism": 3, "achievement": 2, "uncertainty": 2, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Hierarchy decides: deference to the senior person is expected; skip-level pressure causes silent sabotage.",
         "Jugaad (frugal improvisation) mindset: flexibility is a virtue; the plan is a hypothesis.",
@@ -524,7 +529,7 @@
     "Pakistan": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 82, "decide": 80, "trust": 85, "dis": 75, "sched": 80, "pers": 60},
-      "hofstede": {"pdi": 55, "idv": 14, "mas": 50, "uai": 70, "lto": 50},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 4, "long_term": 3, "indulgence": 3},
       "highlights": [
         "Deeply relationship-first (host-guest ethics): tea, patience, personal trust before any term sheet.",
         "Family firms dominate: the patriarch decides; heirs execute; outsiders need a family-trusted introducer.",
@@ -535,7 +540,7 @@
     "Bangladesh": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 82, "decide": 80, "trust": 85, "dis": 75, "sched": 82, "pers": 58},
-      "hofstede": {"pdi": 80, "idv": 20, "mas": 55, "uai": 60},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
         "Personal introduction networks open every door; cold outreach rarely works.",
         "Politeness overrides candor: confirm agreements in writing via a trusted local partner.",
@@ -545,7 +550,7 @@
     "Sri Lanka": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 82, "decide": 80, "trust": 85, "dis": 78, "sched": 82, "pers": 55},
-      "hofstede": {"pdi": 80, "idv": 35, "mas": 10, "uai": 45},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 1, "uncertainty": 3, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Ayubowan warmth with formal British-era manners: titles (Mr/Mrs) until invited otherwise.",
         "Buddhist patience culture: unhurried meetings, indirect disagreement, gentle humor.",
@@ -555,9 +560,9 @@
     "Singapore": {
       "region": "southeast-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 75, "eval": 78, "lead": 78, "decide": 70, "trust": 70, "dis": 78, "sched": 55, "pers": 50},
-      "hofstede": {"pdi": 74, "idv": 20, "mas": 48, "uai": 8, "lto": 72, "ivr": 46},
+      "value_bands": {"hierarchy": 5, "individualism": 3, "achievement": 3, "uncertainty": 2, "long_term": 4, "indulgence": 3},
       "highlights": [
-        "Lowest uncertainty-avoidance culture on earth combined with rule-following precision: quick to try new deals, strict about compliance (fines culture).",
+        "Comfortable with new ventures yet precise about rules: quick to try new deals, strict about compliance (fines culture).",
         "Efficient, low-drama, contract-clean East-West hybrid: the easiest Asian entry point, but relationship depth still decides the big accounts.",
         "Multiracial etiquette: match Malay/Indian/Chinese protocols; halal awareness at meals is basic respect.",
         "Kiasu (fear of losing out) drives sharp bargaining; decisions are pragmatic and fast by consensus of a small top team."
@@ -566,9 +571,9 @@
     "Malaysia": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 80, "lead": 82, "decide": 75, "trust": 82, "dis": 82, "sched": 78, "pers": 50},
-      "hofstede": {"pdi": 100, "idv": 26, "mas": 50, "uai": 36, "lto": 41, "ivr": 57},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 2, "long_term": 3, "indulgence": 3},
       "highlights": [
-        "Highest recorded power distance: absolute deference to rank; never bypass or contradict a senior Malay in public.",
+        "Strong deference to rank and seniority; never bypass or contradict a senior Malay in public.",
         "Bumiputera/Malay-Chinese/Indian business ecosystems each with own norms — identify which network you're in.",
         "Face and harmony: refusals come as 'boleh cuba' (can try); read commitment levels carefully.",
         "Ramadan pacing, Friday prayers, no left-hand giving; halal dining default."
@@ -577,10 +582,10 @@
     "Indonesia": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 85, "lead": 85, "decide": 75, "trust": 85, "dis": 85, "sched": 82, "pers": 50},
-      "hofstede": {"pdi": 78, "idv": 14, "mas": 46, "uai": 48, "lto": 62, "ivr": 38},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 3, "uncertainty": 3, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Pancasila consensus + musyawarah (deliberation-to-accord): meetings are long, courteous, and the decision emerges from socialization outside the room.",
-        "Face (jaga muka) is absolute: never say a hard no; indirect channels carry the real message.",
+        "Face (jaga muka) matters greatly: avoid a hard no; indirect channels carry the real message.",
         "Paternal hierarchy with the Bapak (father/patron) at the center — the patron's blessing IS the decision.",
         "Patience with time ('jam karet' = rubber time); Ramadan and Lebaran shut business for weeks.",
         "Right hand only for exchange; modest gifts accepted graciously; never show anger — composure is power."
@@ -589,7 +594,7 @@
     "Thailand": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 85, "lead": 85, "decide": 80, "trust": 88, "dis": 85, "sched": 82, "pers": 50},
-      "hofstede": {"pdi": 64, "idv": 20, "mas": 34, "uai": 64, "lto": 32, "ivr": 45},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 4, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Kreng jai (considerate deference) silences disagreement: a Thai team will warmly agree in the room and quietly not comply after — verify through allies, not confrontation.",
         "Hierarchy with the boss as khun po (father figure): the senior person's nod matters more than the meeting's consensus.",
@@ -603,7 +608,7 @@
     "Vietnam": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 80, "lead": 82, "decide": 78, "trust": 85, "dis": 82, "sched": 80, "pers": 50},
-      "hofstede": {"pdi": 70, "idv": 20, "mas": 40, "uai": 30, "lto": 57, "ivr": 35},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 2, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Confucian hierarchy with fast-dealing energy: the boss decides, but negotiation is vigorous, patient, and daily.",
         "Relationship (quan hệ) through introducers and shared meals precedes terms; tea and toasts are contract infrastructure.",
@@ -615,7 +620,7 @@
     "Philippines": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 78, "lead": 82, "decide": 78, "trust": 85, "dis": 82, "sched": 80, "pers": 50},
-      "hofstede": {"pdi": 94, "idv": 32, "mas": 64, "uai": 44, "lto": 27, "ivr": 40},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 3, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Hiya (shame/face) and utang na loob (debt of gratitude) are the real contract: favors create binding obligations.",
         "Pakikisama (smooth social fit): group harmony decides; the amiable consensus in the room may hide private objections surfaced later through a go-between.",
@@ -627,13 +632,13 @@
     "Laos": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active", "extrapolated": true,
       "meyer": {"comm": 88, "eval": 85, "lead": 88, "decide": 85, "trust": 90, "dis": 88, "sched": 88, "pers": 50},
-      "hofstede": {"pdi": 70, "idv": 20, "mas": 35, "uai": 60, "lto": 45, "ivr": 40},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
-        "One of the most relationship-first cultures on earth: no meaningful deal without invested personal time — multiple meals, family inquiries, patience measured in months.",
+        "Strongly relationship-first: meaningful deals rarely happen without invested personal time — multiple meals, family inquiries, patience measured in months.",
         "Noy-noy (take it easy) pace: deadlines are aspirations; pushing hard reads as disrespect, not efficiency.",
-        "Extreme harmony culture: direct refusal almost never happens; 'yes' = 'I acknowledge', silence or deflection = no. A trusted Lao intermediary is mandatory to decode.",
+        "Strong harmony orientation: direct refusal is rare; 'yes' often means 'I acknowledge', and silence or deflection often signals no. A trusted Lao intermediary is strongly advised to help decode.",
         "Hierarchy + patronage: the senior official/director's private blessing decides; formal signatures follow informally settled reality.",
-        "Face is everything: never criticize publicly, never raise your voice, never force a cornered 'no'.",
+        "Face matters greatly: never criticize publicly, never raise your voice, never force a cornered 'no'.",
         "Baci ceremony and toasts build trust (accept them); monks and wats are honored; heads never touched.",
         "Verbal > written: what the senior person says across the table outweighs the document that follows."
       ]
@@ -641,7 +646,7 @@
     "Cambodia": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active", "extrapolated": true,
       "meyer": {"comm": 85, "eval": 82, "lead": 85, "decide": 80, "trust": 88, "dis": 85, "sched": 85, "pers": 50},
-      "hofstede": {"pdi": 72, "idv": 18, "mas": 35, "uai": 55, "lto": 48, "ivr": 38},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
         "Gentle, formal, hierarchy-centered: Samdech/Achar titles honored; elders and monks greeted first, with a sompeah if expected.",
         "Harmony over candor: indirect refusals; use a well-connected Khmer intermediary to learn the true position.",
@@ -651,7 +656,7 @@
     "Myanmar": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active", "extrapolated": true,
       "meyer": {"comm": 85, "eval": 82, "lead": 88, "decide": 85, "trust": 88, "dis": 85, "sched": 85, "pers": 50},
-      "hofstede": {"pdi": 74, "idv": 20, "mas": 40, "uai": 50, "lto": 40, "ivr": 45},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Anade (reluctance to impose) culture: nobody will tell you a hard truth to your face; decisions surface through intermediaries.",
         "Hierarchy and military-era caution: approvals concentrate at the top; process is opaque — verify everything through trusted partners.",

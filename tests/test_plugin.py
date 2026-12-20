@@ -41,10 +41,11 @@ class TestData:
             for key, _label, _lo, _hi in tools.MEYER_SCALES:
                 assert key in meyer, "%s missing meyer.%s" % (name, key)
                 assert 0 <= meyer[key] <= 100, "%s meyer.%s out of range" % (name, key)
-            hof = entry.get("hofstede", {})
-            for key, _label in tools.HOFSTEDE_DIMS:
-                if key in hof:
-                    assert 0 <= hof[key] <= 120, "%s hofstede.%s out of range" % (name, key)
+            assert "hofstede" not in entry, "%s still carries raw hofstede scores" % name
+            bands = entry.get("value_bands", {})
+            for key in bands:
+                assert key in dict(tools.VALUE_DIMS), "%s unknown value band %s" % (name, key)
+                assert bands[key] in tools.BAND_LABELS, "%s value_bands.%s not 1-5" % (name, key)
             hl = entry.get("highlights", [])
             assert isinstance(hl, list) and len(hl) >= 3, "%s needs >=3 highlights" % name
 
@@ -188,12 +189,18 @@ class TestGap:
         out = json.loads(tools.culture_gap_analysis({"home_country": "Atlantis", "host_country": "Japan"}))
         assert "error" in out
 
-    def test_gap_hofstede_flags(self):
+    def test_gap_value_flags(self):
         out = json.loads(tools.culture_gap_analysis({"home_country": "Sweden", "host_country": "Malaysia"}))
-        dims = {f["dimension"] for f in out["hofstede_flags"]}
-        assert "pdi" in dims  # 31 -> 100
-        for f in out["hofstede_flags"]:
-            assert abs(f["delta"]) >= 25
+        dims = {f["dimension"] for f in out["value_flags"]}
+        assert "hierarchy" in dims  # low -> very high
+        for f in out["value_flags"]:
+            assert abs(f["band_delta"]) >= 2
+
+    def test_brief_value_orientation_is_banded(self):
+        out = json.loads(tools.culture_brief({"country": "Japan"}))
+        vo = out["positioning"]["value_orientation"]
+        assert vo and all(v["band"] in tools.BAND_LABELS.values() for v in vo.values())
+        assert "hofstede" not in out["positioning"]
 
     def test_gap_never_raises(self):
         out = json.loads(tools.culture_gap_analysis({}))
@@ -289,7 +296,7 @@ class TestRegister:
 
         pkg.register(Ctx())
         assert registered["tools"] == ["culture_brief", "culture_gap_analysis", "culture_countries"]
-        assert registered["commands"] == ["culture"]
+        assert registered["commands"] == ["culture", "culture-gap"]
         assert registered["skills"] == ["business-culture-playbook"]
 
     def test_slash_command_brief(self):
@@ -406,3 +413,111 @@ class TestSlashCommandHardening:
     def test_slash_still_works(self):
         out = self._slash()("Japan negotiation")
         assert "Japan" in out and "Trust" in out
+
+
+# ---------------------------------------------------------------- v1.1.0 fixes and features
+
+class TestV110:
+    def test_headline_uses_poles_not_less_more(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Australia"}))
+        joined = " ".join(out["biggest_gaps"])
+        assert "LESS" not in joined and "MORE" not in joined
+        assert "relationship-based trust (you" in joined and "task-based trust (host" in joined
+
+    def test_headline_same_pole(self):
+        g = {"scale": "comm", "scale_label": "Communicating", "home": 60, "host": 90}
+        assert "both high-context; host more so" in tools._headline(g)
+
+    def test_top_actions_present_and_bounded(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Australia"}))
+        assert 1 <= len(out["top_actions"]) <= 3
+        close = json.loads(tools.culture_gap_analysis({"home_country": "Norway", "host_country": "Sweden"}))
+        assert close["top_actions"]
+
+    def test_value_flags_have_meaning(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Australia"}))
+        assert out["value_flags"] and all(f["meaning"] for f in out["value_flags"])
+
+    def test_synthesis_has_home_side(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Australia"}))
+        assert "decision_pace_home" in out["synthesis"] and "feedback_style_home" in out["synthesis"]
+
+    def test_task_whole_words_only(self):
+        for junk in ("a", "on", "ideal partner", "present a proposal"):
+            assert tools._resolve_task(junk) is None, junk
+
+    def test_task_families(self):
+        cases = {"gift giving": "gift", "hiring an engineer": "hiring", "first meeting": "first_meeting",
+                 "payment collection": "payment", "negotiating a contract": "negotiation",
+                 "email to supplier": "communication", "business trip": "trip",
+                 "management/feedback": "management"}
+        for text, task in cases.items():
+            assert tools._resolve_task(text) == task, text
+
+    def test_gift_and_hiring_have_weights_and_hints(self):
+        for t in ("gift", "hiring"):
+            assert t in tools._TASK_WEIGHTS and tools._TASK_HINTS.get(t)
+
+    def test_native_script_and_iso_aliases(self):
+        cases = {"ລາວ": "Laos", "ไทย": "Thailand", "កម្ពុជា": "Cambodia", "မြန်မာ": "Myanmar",
+                 "中国": "China", "日本": "Japan", "한국": "South Korea", "SG": "Singapore",
+                 "JPN": "Japan", "LA": "Laos", "Kampuchea": "Cambodia", "Siam": "Thailand",
+                 "ROC": "Taiwan", "Viet Nam": "Vietnam"}
+        for raw, name in cases.items():
+            assert tools._resolve_country(raw)[0] == name, raw
+
+    def test_word_like_iso_codes_not_countries(self):
+        for word in ("in", "it", "at", "no", "be", "my"):
+            assert tools._resolve_exact(tools._normalize(word)) is None, word
+
+    def test_prefix_resolver_multiword(self):
+        assert tools.resolve_country_prefix("United States negotiation".split())[:2] == ("United States", 2)
+        assert tools.resolve_country_prefix("New Zealand first meeting".split())[:2] == ("New Zealand", 2)
+        assert tools.resolve_country_prefix("Japan".split())[:2] == ("Japan", 1)
+
+    def test_region_search_phrases(self):
+        expect = {"southeast asia": 9, "asean": 9, "south asia": 4, "middle east": 5, "latin america": 6}
+        for q, n in expect.items():
+            assert json.loads(tools.culture_countries({"query": q}))["matched"] == n, q
+
+    def test_region_search_exact_country_and_continent(self):
+        japan = json.loads(tools.culture_countries({"query": "japan"}))
+        assert japan["matched"] == 1
+        africa = json.loads(tools.culture_countries({"query": "africa"}))
+        names = {c for r in africa["regions"].values() for c in r["countries"]}
+        assert "Egypt" in names and "Saudi Arabia" not in names
+
+    def test_slash_culture_multiword(self):
+        pkg = _load_pkg()
+        for raw, name in (("United States", "United States"), ("South Korea negotiation", "South Korea"),
+                          ("United Arab Emirates trip", "United Arab Emirates")):
+            assert pkg._format_slash_brief(raw).startswith("**%s**" % name), raw
+        assert "Task hint (negotiation)" in pkg._format_slash_brief("South Korea negotiation")
+
+    def test_slash_gap(self):
+        pkg = _load_pkg()
+        out = pkg._format_slash_gap("Laos Australia negotiation")
+        assert out.startswith("**Laos → Australia** (task: negotiation)") and "Top actions" in out
+        assert pkg._format_slash_gap("United States to Japan first meeting").startswith(
+            "**United States → Japan** (task: first_meeting)")
+        assert pkg._format_slash_gap("Laos").startswith("Usage")
+        assert pkg._format_slash_gap("Atlantis Japan").startswith("Home country not found")
+        assert pkg._format_slash_gap("x" * 5000)  # never raises, bounded
+
+    def test_same_side_gap_is_degree_not_opposite(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Japan"}))
+        trust = [g for g in out["gaps_ranked"] if g["scale"] == "trust"][0]
+        assert trust["risk"] != "LOW"
+        assert trust["misread_risk"].startswith("You both lean relationship-based trust")
+        assert "dinners do not substitute" not in trust["misread_risk"]
+        assert trust["adaptation"].startswith("Relationships still matter")
+
+    def test_same_side_entries_cover_every_scale_and_direction(self):
+        for key, *_ in tools.MEYER_SCALES:
+            assert set(tools._SAME_SIDE[key]) == {"higher", "lower"}, key
+
+    def test_cross_pole_gap_keeps_full_template(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Australia"}))
+        trust = [g for g in out["gaps_ranked"] if g["scale"] == "trust"][0]
+        assert "competence and delivery" in trust["misread_risk"]
+

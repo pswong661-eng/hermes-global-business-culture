@@ -44,14 +44,44 @@ MEYER_SCALES = [
     ("pers", "Persuading", "applications-first (conclusion up front)", "principles-first (theory first)"),
 ]
 
-HOFSTEDE_DIMS = [
-    ("pdi", "Power Distance"),
-    ("idv", "Individualism"),
-    ("mas", "Achievement Orientation"),
-    ("uai", "Uncertainty Avoidance"),
-    ("lto", "Long-Term Orientation"),
-    ("ivr", "Indulgence vs Restraint"),
+# Value-orientation bands: the authors' own 1-5 estimates (not proprietary scores).
+BAND_LABELS = {1: "very low", 2: "low", 3: "medium", 4: "high", 5: "very high"}
+VALUE_DIMS = [
+    ("hierarchy", "Hierarchy acceptance"),
+    ("individualism", "Individualism"),
+    ("achievement", "Achievement drive"),
+    ("uncertainty", "Uncertainty avoidance"),
+    ("long_term", "Long-term orientation"),
+    ("indulgence", "Indulgence"),
 ]
+
+# What a 2+ band value gap means when the HOST is higher / lower than home.
+_VALUE_MEANINGS = {
+    "hierarchy": {
+        "higher": "Host expects more deference to rank: titles, seniority order, and decisions routed through the top.",
+        "lower": "Host expects flatter interaction: juniors speak up, first names come quickly, rank carries less weight.",
+    },
+    "individualism": {
+        "higher": "Host values personal initiative and individual accountability; appeals to group loyalty carry less weight.",
+        "lower": "Host thinks in groups: family, team and network obligations shape decisions; build the relationship with the group, not only the individual.",
+    },
+    "achievement": {
+        "higher": "Host rewards competition, assertiveness and visible results; heavy modesty can read as lack of confidence.",
+        "lower": "Host prizes consensus, modesty and care; hard selling and self-promotion can backfire.",
+    },
+    "uncertainty": {
+        "higher": "Host wants structure: detailed plans, written terms, contingencies and references before committing.",
+        "lower": "Host is comfortable improvising: heavy process and very long contracts can read as distrust or slowness.",
+    },
+    "long_term": {
+        "higher": "Host plans long-term and pragmatically; durable partnership matters more than quick wins.",
+        "lower": "Host leans to near-term results and established tradition; show early, concrete benefits.",
+    },
+    "indulgence": {
+        "higher": "Host is relaxed about leisure and enjoyment; social warmth and informality help.",
+        "lower": "Host values restraint and duty; keep socialising measured and formal at first.",
+    },
+}
 
 # What a large gap on each scale means when the HOST is HIGHER / LOWER than home,
 # plus the adaptation move. Written as (misread_risk, adaptation).
@@ -170,6 +200,61 @@ _GAP_MEANINGS = {
     },
 }
 
+# Same-side gaps: both cultures lean to the same pole, host further or less far.
+# Keyed by direction (host higher / lower on the 0-100 scale), so the wording is
+# relative ("more explicit than you") and holds on either side of the midpoint.
+# Each entry: (how the host differs, adaptation).
+_SAME_SIDE = {
+    "comm": {
+        "higher": ("more context-dependent than you",
+                   "Say less outright, read silences, and confirm key points privately or in a gentle written follow-up."),
+        "lower": ("more explicit than you",
+                  "State key points and deadlines more plainly than you would at home, and confirm them in writing."),
+    },
+    "eval": {
+        "higher": ("more indirect with criticism than you",
+                   "Soften negative feedback a notch further and deliver it privately."),
+        "lower": ("more direct with criticism than you",
+                  "Expect franker feedback than you are used to, and be a little more specific about problems yourself."),
+    },
+    "lead": {
+        "higher": ("more hierarchical than you",
+                   "Add a little more formality: titles, seniority order, and the senior person first."),
+        "lower": ("flatter than you",
+                  "Relax protocol a notch: engage the whole room and expect rank to matter a bit less."),
+    },
+    "decide": {
+        "higher": ("more top-down than you",
+                   "Put more effort into the main decision-maker and expect quicker verbal decisions."),
+        "lower": ("more consensus-driven than you",
+                  "Allow extra time to align each stakeholder before asking for a decision."),
+    },
+    "trust": {
+        "higher": ("more relationship-based than you",
+                   "Invest even more relationship time than you would at home before negotiating terms."),
+        "lower": ("more task-based than you",
+                  "Relationships still matter, but bring more evidence alongside them: references, data and visible follow-through."),
+    },
+    "dis": {
+        "higher": ("more harmony-seeking than you",
+                   "Tone down open debate and raise objections one-on-one."),
+        "lower": ("more open to debate than you",
+                  "Expect more open challenge than at home and engage with it on the merits."),
+    },
+    "sched": {
+        "higher": ("more flexible with time than you",
+                   "Build extra slack into schedules and confirm appointments the day before."),
+        "lower": ("more clock-driven than you",
+                  "Tighten your timekeeping: arrive early, keep to the agenda, and treat deadlines as firm."),
+    },
+    "pers": {
+        "higher": ("more principles-first than you",
+                   "Give more of the reasoning and method before your recommendation."),
+        "lower": ("more applications-first than you",
+                  "Bring your recommendation forward and keep the method shorter."),
+    },
+}
+
 # Task families -> weights per Meyer key (default 1.0)
 _TASK_WEIGHTS = {
     "negotiation": {"trust": 1.7, "decide": 1.4, "dis": 1.3, "comm": 1.2, "sched": 1.1},
@@ -178,6 +263,8 @@ _TASK_WEIGHTS = {
     "communication": {"comm": 1.7, "eval": 1.4, "dis": 1.3},
     "payment": {"trust": 1.6, "sched": 1.4, "decide": 1.2},
     "trip": {"sched": 1.5, "lead": 1.3, "trust": 1.2, "comm": 1.1},
+    "gift": {"trust": 1.5, "lead": 1.4, "comm": 1.3},
+    "hiring": {"lead": 1.5, "eval": 1.4, "comm": 1.3, "dis": 1.2, "pers": 1.2},
 }
 
 _TASK_HINTS = {
@@ -186,17 +273,31 @@ _TASK_HINTS = {
     "management": "Give feedback privately and indirectly in high-context cultures (public correction causes resignations), and use one-on-ones to learn what the group will not say openly.",
     "communication": "Match directness to the host's Evaluating position: soften or sharpen your emails, put conclusions first or last, and follow verbal agreements with gentle written summaries.",
     "payment": "In relationship-first cultures, payment follows personal confidence more than invoice terms: maintain warm senior-to-senior contact, expect schedule slip, and avoid threatening escalation paths as a first move.",
+    "gift": "Match the gift to the relationship stage and the recipient's seniority; give and receive with both hands where that is customary; avoid locally unlucky items (the country highlights list specifics). Before any gift to officials or state-company staff, check anti-corruption rules: FCPA, UK Bribery Act, local law and company policy.",
+    "hiring": "Read interviews through the candidate's culture: modesty can hide strong results in group-oriented cultures, and deference can look like low initiative in hierarchical ones. Ask for specific examples, explain how decisions and feedback work in your team, and check references through trusted networks where relationships carry weight.",
     "trip": "Confirm every appointment the day before, build slack for late starts and extended hospitality, and never cut a courtesy ritual short to 'save time' — the ritual IS the business.",
 }
 
-_TASK_ALIASES = {
-    "negotiate": "negotiation", "deal": "negotiation", "sales": "negotiation", "contract": "negotiation",
-    "meeting": "first_meeting", "visit": "first_meeting", "intro": "first_meeting",
-    "manage": "management", "feedback": "management", "team": "management", "hiring": "management",
-    "email": "communication", "message": "communication", "messaging": "communication",
-    "collect": "payment", "invoice": "payment",
-    "travel": "trip", "gift": "trip",
-}
+# Word stems -> task. A stem matches a whole word that starts with it
+# ("negotiat" matches "negotiation", "negotiating"); short stems match exactly.
+_TASK_STEMS = [
+    ("negotiat", "negotiation"), ("deal", "negotiation"), ("sales", "negotiation"),
+    ("selling", "negotiation"), ("contract", "negotiation"), ("bargain", "negotiation"),
+    ("partnership", "negotiation"),
+    ("meeting", "first_meeting"), ("meet", "first_meeting"), ("visit", "first_meeting"),
+    ("intro", "first_meeting"),
+    ("manag", "management"), ("feedback", "management"), ("team", "management"),
+    ("supervis", "management"),
+    ("email", "communication"), ("e mail", "communication"), ("messag", "communication"),
+    ("writ", "communication"), ("communicat", "communication"), ("letter", "communication"),
+    ("payment", "payment"), ("pay", "payment"), ("collect", "payment"), ("invoice", "payment"),
+    ("debt", "payment"), ("overdue", "payment"),
+    ("gift", "gift"),
+    ("hiring", "hiring"), ("hire", "hiring"), ("recruit", "hiring"), ("interview", "hiring"),
+    ("candidate", "hiring"),
+    ("trip", "trip"), ("travel", "trip"), ("journey", "trip"),
+]
+_SHORT_STEM = 4  # stems shorter than this must match a whole word exactly
 
 # Country aliases: normalized alias -> canonical name
 _ALIASES = {
@@ -223,6 +324,56 @@ _ALIASES = {
     "nihon": "Japan", "nippon": "Japan",
     "suid afrika": "South Africa", "rsa": "South Africa",
     "new york": "United States",
+    "kampuchea": "Cambodia", "siam": "Thailand", "pilipinas": "Philippines",
+    "bharat": "India", "roc": "Taiwan", "republic of china": "Taiwan",
+}
+
+# Local-script names (Lao, Thai, Khmer, Burmese, Chinese, Japanese, Korean, Hindi, Russian).
+_NATIVE_ALIASES = {
+    "Laos": ["ລາວ", "ສປປ ລາວ", "ປະເທດລາວ", "ลาว", "老挝", "寮國"],
+    "Thailand": ["ไทย", "ประเทศไทย", "ໄທ", "泰国", "泰國"],
+    "Cambodia": ["កម្ពុជា", "ກຳປູເຈຍ", "กัมพูชา", "柬埔寨"],
+    "Myanmar": ["မြန်မာ", "ມຽນມາ", "พม่า", "เมียนมา", "缅甸", "緬甸"],
+    "Vietnam": ["ຫວຽດນາມ", "เวียดนาม", "越南"],
+    "China": ["中国", "中國", "ຈີນ", "จีน"],
+    "Japan": ["日本", "ຍີ່ປຸ່ນ", "ญี่ปุ่น"],
+    "South Korea": ["한국", "대한민국", "韩国", "韓國", "ເກົາຫຼີ", "ເກົາຫຼີໃຕ້", "เกาหลีใต้", "เกาหลี"],
+    "Taiwan": ["台湾", "臺灣", "台灣", "ໄຕ້ຫວັນ", "ไต้หวัน"],
+    "Hong Kong": ["香港", "ຮົງກົງ", "ฮ่องกง"],
+    "Singapore": ["新加坡", "ສິງກະໂປ", "สิงคโปร์"],
+    "Malaysia": ["马来西亚", "馬來西亞", "ມາເລເຊຍ", "มาเลเซีย"],
+    "Indonesia": ["印度尼西亚", "印尼", "ອິນໂດເນເຊຍ", "อินโดนีเซีย"],
+    "Philippines": ["菲律宾", "菲律賓", "ຟີລິບປິນ", "ฟิลิปปินส์"],
+    "India": ["भारत", "印度", "ອິນເດຍ", "อินเดีย"],
+    "Australia": ["澳大利亚", "澳洲", "ອົດສະຕຣາລີ", "ອົດສະຕາລີ", "ออสเตรเลีย"],
+    "United States": ["美国", "美國", "ອາເມລິກາ", "ສະຫະລັດອາເມລິກາ", "อเมริกา", "สหรัฐอเมริกา"],
+    "United Kingdom": ["英国", "英國", "ອັງກິດ", "อังกฤษ", "สหราชอาณาจักร"],
+    "France": ["法国", "法國", "ຝຣັ່ງ", "ฝรั่งเศส"],
+    "Germany": ["德国", "德國", "ເຢຍລະມັນ", "เยอรมนี"],
+    "Russia": ["Россия", "俄罗斯", "俄羅斯", "ລັດເຊຍ", "รัสเซีย"],
+}
+
+# ISO 3166 codes. Two-letter codes that are common English words are left out
+# (in, it, at, no, be, my, id, co, pe, es) so "in"/"it" are never read as a country.
+_ISO_CODES = {
+    "United States": ["usa"], "Canada": ["ca", "can"], "United Kingdom": ["gb", "gbr"],
+    "Ireland": ["ie", "irl"], "Australia": ["au", "aus"], "New Zealand": ["nz", "nzl"],
+    "France": ["fr", "fra"], "Belgium": ["bel"], "Italy": ["ita"], "Spain": ["esp"],
+    "Portugal": ["pt", "prt"], "Greece": ["gr", "grc"], "Germany": ["de", "deu"],
+    "Switzerland": ["ch", "che"], "Austria": ["aut"], "Netherlands": ["nl", "nld"],
+    "Sweden": ["se", "swe"], "Norway": ["nor"], "Denmark": ["dk", "dnk"], "Finland": ["fi", "fin"],
+    "Poland": ["pl", "pol"], "Czechia": ["cz", "cze"], "Hungary": ["hu", "hun"],
+    "Romania": ["ro", "rou"], "Russia": ["ru", "rus"], "Turkey": ["tr", "tur"],
+    "Israel": ["il", "isr"], "United Arab Emirates": ["ae", "are"], "Saudi Arabia": ["sa", "sau"],
+    "Egypt": ["eg", "egy"], "Nigeria": ["ng", "nga"], "Kenya": ["ke", "ken"],
+    "South Africa": ["za", "zaf"], "Brazil": ["br", "bra"], "Mexico": ["mx", "mex"],
+    "Argentina": ["arg"], "Chile": ["cl", "chl"], "Colombia": ["col"], "Peru": ["per"],
+    "China": ["cn", "chn"], "Hong Kong": ["hkg"], "Taiwan": ["tw", "twn"], "Japan": ["jp", "jpn"],
+    "South Korea": ["kr", "kor"], "India": ["ind"], "Pakistan": ["pk", "pak"],
+    "Bangladesh": ["bd", "bgd"], "Sri Lanka": ["lk", "lka"], "Singapore": ["sg", "sgp"],
+    "Malaysia": ["mys"], "Indonesia": ["idn"], "Thailand": ["th", "tha"], "Vietnam": ["vn", "vnm"],
+    "Philippines": ["ph", "phl"], "Laos": ["la", "lao"], "Cambodia": ["kh", "khm"],
+    "Myanmar": ["mm", "mmr"],
 }
 
 _PUNCT_TABLE = dict.fromkeys(
@@ -245,6 +396,55 @@ def _normalize(text):
 _NORM_INDEX = {_normalize(name): name for name in COUNTRIES}
 
 
+def _build_alias_index():
+    idx = {}
+    for alias, name in _ALIASES.items():
+        if name in COUNTRIES:
+            idx[_normalize(alias)] = name
+    for source in (_NATIVE_ALIASES, _ISO_CODES):
+        for name, aliases in source.items():
+            if name not in COUNTRIES:
+                continue
+            for alias in aliases:
+                key = _normalize(alias)
+                if key and key not in _NORM_INDEX:
+                    idx.setdefault(key, name)
+    return idx
+
+
+_ALIAS_INDEX = _build_alias_index()
+
+
+def _resolve_exact(norm):
+    """Exact name or alias only (no fuzzy/containment). Returns canonical name or None."""
+    if norm in _NORM_INDEX:
+        return _NORM_INDEX[norm]
+    for cand in (norm, norm.replace("the ", "", 1), "the " + norm):
+        if cand in _ALIAS_INDEX:
+            return _ALIAS_INDEX[cand]
+    return None
+
+
+_SEPARATORS = {"to", "vs", "versus", "and", "with", "from", "into", "->", "→", "=>", "-", "x"}
+
+
+def resolve_country_prefix(tokens):
+    """Read a country name from the start of a token list.
+
+    Tries the longest run of tokens that is an exact name or alias first, so
+    'United States negotiation' -> ('United States', 2). Falls back to the full
+    resolver on the first token. Returns (canonical or None, tokens_used, suggestions).
+    """
+    for i in range(min(len(tokens), 5), 0, -1):
+        name = _resolve_exact(_normalize(" ".join(tokens[:i])))
+        if name:
+            return name, i, []
+    if not tokens:
+        return None, 0, sorted(COUNTRIES)[:8]
+    name, sug = _resolve_country(tokens[0])
+    return name, (1 if name else 0), sug
+
+
 def _resolve_country(raw):
     """Return (canonical_name or None, suggestions list)."""
     if not isinstance(raw, str) or not raw.strip():
@@ -252,11 +452,9 @@ def _resolve_country(raw):
     norm = _normalize(raw)
     if not norm:
         return None, sorted(COUNTRIES)[:8]
-    if norm in _NORM_INDEX:
-        return _NORM_INDEX[norm], []
-    for cand in (norm, norm.replace("the ", "", 1), "the " + norm):
-        if cand in _ALIASES and _ALIASES[cand] in COUNTRIES:
-            return _ALIASES[cand], []
+    exact = _resolve_exact(norm)
+    if exact:
+        return exact, []
     # containment: "united states inc" / "south korean market"
     contains = [name for name in sorted(COUNTRIES) if norm in _normalize(name)]
     if len(contains) == 1:
@@ -270,16 +468,47 @@ def _resolve_country(raw):
 
 
 def _resolve_task(raw):
+    """Map free text to a task family using whole-word stems ('ideal' is not 'deal')."""
     if not isinstance(raw, str) or not raw.strip():
         return None
     norm = _normalize(raw)
-    for key in _TASK_WEIGHTS:
-        if key.replace("_", " ") in norm or norm in key:
-            return key
-    for alias, task in _TASK_ALIASES.items():
-        if alias in norm:
-            return task
+    if not norm:
+        return None
+    if norm.replace(" ", "_") in _TASK_WEIGHTS:
+        return norm.replace(" ", "_")
+    words = norm.split()
+    for stem, task in _TASK_STEMS:
+        if " " in stem:
+            if stem in norm:
+                return task
+            continue
+        for w in words:
+            if w == stem or (len(stem) >= _SHORT_STEM and w.startswith(stem)):
+                return task
     return None
+
+
+def _short_pole(text):
+    """'task-based trust' from 'task-based trust', 'low-context' from 'low-context (explicit, precise)'."""
+    return text.split(" (")[0]
+
+
+def _pole(key, pos):
+    for k, _label, low, high in MEYER_SCALES:
+        if k == key:
+            return _short_pole(low if pos <= 50 else high)
+    return ""
+
+
+def _headline(g):
+    """Readable gap headline using the scale's own poles (never 'LESS trusting')."""
+    hp, op = _pole(g["scale"], g["home"]), _pole(g["scale"], g["host"])
+    if hp != op:
+        return "%s: %s (you, %d) → %s (host, %d)" % (
+            g["scale_label"], hp, g["home"], op, g["host"])
+    return "%s: both %s; host %s so (you %d, host %d)" % (
+        g["scale_label"], op, "more" if abs(g["host"] - 50) > abs(g["home"] - 50) else "less",
+        g["home"], g["host"])
 
 
 def _risk(abs_delta):
@@ -316,14 +545,31 @@ def _meyer_view(name):
     return out
 
 
-def _hofstede_view(name):
+def _values_view(name):
     entry = COUNTRIES[name]
-    return dict(entry.get("hofstede", {}))
+    bands = entry.get("value_bands", {})
+    out = {}
+    for key, label in VALUE_DIMS:
+        level = bands.get(key)
+        if level is None:
+            continue
+        out[key] = {"label": label, "band": BAND_LABELS.get(level, "?"), "level": level}
+    return out
 
 
 def _region_data(name):
     region_key = COUNTRIES[name].get("region", "")
     return REGIONS.get(region_key, {})
+
+
+def _decision_pace(entry):
+    v = entry.get("meyer", {}).get("decide", 50)
+    return "slow consensual pre-alignment" if v < 40 else "fast top-down" if v > 70 else "mixed"
+
+
+def _feedback_style(entry):
+    v = entry.get("meyer", {}).get("eval", 50)
+    return "indirect, face-preserving" if v > 60 else "direct" if v < 40 else "moderate"
 
 
 # ---------------------------------------------------------------- tool handlers
@@ -348,7 +594,7 @@ def culture_brief(args, **kwargs):
                 "globe_cluster": entry.get("globe_cluster", ""),
                 "lewis_type": entry.get("lewis", ""),
                 "meyer_scales": _meyer_view(name),
-                "hofstede": _hofstede_view(name),
+                "value_orientation": _values_view(name),
             },
             "trust_currency": region.get("trust_currency", ""),
             "decision_path": region.get("decision_path", ""),
@@ -414,6 +660,12 @@ def culture_gap_analysis(args, **kwargs):
                 # Templates describe a large gap; at small distances they would overstate it.
                 risk = "Positions are close (%s %d vs %d): little risk of misreading each other here." % (label, h, o)
                 adapt = "No special adaptation needed on this scale."
+            elif _pole(key, h) == _pole(key, o) and key in _SAME_SIDE:
+                # Both lean the same way: a difference of degree, not of kind. The
+                # opposite-pole templates would misstate it.
+                how, adapt = _SAME_SIDE[key][direction]
+                risk = "You both lean %s, but the host is %s (%d vs your %d). Same instincts, different intensity." % (
+                    _pole(key, o), how, o, h)
             gaps.append({
                 "scale": key,
                 "scale_label": label,
@@ -429,39 +681,43 @@ def culture_gap_analysis(args, **kwargs):
             })
         gaps.sort(key=lambda g: g["ranked_gap"], reverse=True)
 
-        # Hofstede secondary flags (only meaningful large differences)
-        hof_flags = []
-        for key, label in HOFSTEDE_DIMS:
-            hv = home_e.get("hofstede", {}).get(key)
-            ov = host_e.get("hofstede", {}).get(key)
+        # Value-orientation flags: secondary, only gaps of 2+ bands are meaningful
+        value_flags = []
+        for key, label in VALUE_DIMS:
+            hv = home_e.get("value_bands", {}).get(key)
+            ov = host_e.get("value_bands", {}).get(key)
             if hv is None or ov is None:
                 continue
             d = ov - hv
-            if abs(d) < 25:
+            if abs(d) < 2:
                 continue
-            hof_flags.append({
+            value_flags.append({
                 "dimension": key, "label": label,
-                "home": hv, "host": ov, "delta": d,
-                "note": "%s: host %d vs home %d" % (label, ov, hv),
+                "home": BAND_LABELS[hv], "host": BAND_LABELS[ov], "band_delta": d,
+                "note": "%s: host %s vs home %s" % (label, BAND_LABELS[ov], BAND_LABELS[hv]),
+                "meaning": _VALUE_MEANINGS.get(key, {}).get("higher" if d > 0 else "lower", ""),
             })
 
         headline = []
         for g in gaps[:3]:
             if g["risk"] == "LOW":
                 continue
-            headline.append(
-                "%s: %d -> %d (%s %s)" % (g["scale_label"], g["home"], g["host"],
-                                          "MORE" if g["delta"] > 0 else "LESS",
-                                          g["scale_label"].lower())
-            )
+            headline.append(_headline(g))
+
+        top_actions = [
+            "%s (%s gap): %s" % (g["scale_label"], g["risk"], g["adaptation"])
+            for g in gaps if g["risk"] != "LOW"
+        ][:3] or ["Positions are close on every scale: no major adaptation needed; "
+                  "focus on individual and company differences."]
 
         result = {
             "home_country": home,
             "host_country": host,
             "task": task or "general",
             "biggest_gaps": headline,
+            "top_actions": top_actions,
             "gaps_ranked": gaps,
-            "hofstede_flags": hof_flags,
+            "value_flags": value_flags,
             "synthesis": {
                 "trust_mode_host": (
                     "relationship-based" if host_e.get("meyer", {}).get("trust", 50) > 55 else "task-based"
@@ -469,16 +725,10 @@ def culture_gap_analysis(args, **kwargs):
                 "trust_mode_home": (
                     "relationship-based" if home_e.get("meyer", {}).get("trust", 50) > 55 else "task-based"
                 ),
-                "decision_pace_host": (
-                    "slow consensual pre-alignment" if host_e.get("meyer", {}).get("decide", 50) < 40
-                    else "fast top-down" if host_e.get("meyer", {}).get("decide", 50) > 70
-                    else "mixed"
-                ),
-                "feedback_style_host": (
-                    "indirect, face-preserving" if host_e.get("meyer", {}).get("eval", 50) > 60
-                    else "direct" if host_e.get("meyer", {}).get("eval", 50) < 40
-                    else "moderate"
-                ),
+                "decision_pace_host": _decision_pace(host_e),
+                "decision_pace_home": _decision_pace(home_e),
+                "feedback_style_host": _feedback_style(host_e),
+                "feedback_style_home": _feedback_style(home_e),
             },
         }
         extrap = [
@@ -496,14 +746,49 @@ def culture_gap_analysis(args, **kwargs):
         return json.dumps({"error": "culture_gap_analysis failed: %s" % exc})
 
 
+# Common names for groups of countries -> region keys
+_REGION_ALIASES = {
+    "asean": ["southeast-asia"], "sea": ["southeast-asia"], "mekong": ["southeast-asia"],
+    "indochina": ["southeast-asia"],
+    "gulf": ["mena"], "gcc": ["mena"], "middle east": ["mena"], "arab": ["mena"],
+    "latam": ["latin-america"], "south america": ["latin-america"],
+    "africa": ["subsaharan-africa"],
+    "scandinavia": ["nordic"], "dach": ["germanic"],
+    "english speaking": ["anglo"], "anglosphere": ["anglo"],
+    "asia": ["east-asia", "southeast-asia", "south-asia"],
+    "europe": ["latin-europe", "germanic", "nordic", "eastern-europe"],
+}
+# Countries that belong to a group but sit in a different playbook region
+_REGION_COUNTRY_EXTRAS = {
+    "europe": ["United Kingdom", "Ireland"],
+    "africa": ["Egypt"],
+}
+
+
 def culture_countries(args, **kwargs):
     try:
         query = _normalize(_clip(args.get("query", "")))
+        q_flat = query.replace(" ", "")
+        region_hits = set(_REGION_ALIASES.get(query, []))
+        extra_names = set(_REGION_COUNTRY_EXTRAS.get(query, []))
+        exact_country = _resolve_exact(query) if query and not region_hits else None
         by_region = {}
         for name in sorted(COUNTRIES):
             region = COUNTRIES[name].get("region", "other")
-            if query and query not in _normalize(name) and query not in _normalize(region):
-                continue
+            if query:
+                haystacks = (
+                    _normalize(name).replace(" ", ""),
+                    _normalize(region).replace(" ", ""),
+                    _normalize(REGIONS.get(region, {}).get("label", "")).replace(" ", ""),
+                )
+                if exact_country:
+                    if name != exact_country:
+                        continue
+                elif region_hits:
+                    if region not in region_hits and name not in extra_names:
+                        continue
+                elif not any(q_flat in h for h in haystacks):
+                    continue
             by_region.setdefault(region, []).append(name)
         total = sum(len(v) for v in by_region.values())
         result = {
