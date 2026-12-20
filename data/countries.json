@@ -321,7 +321,7 @@
     "United Arab Emirates": {
       "region": "mena", "globe_cluster": "Middle East", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 80, "lead": 85, "decide": 85, "trust": 88, "dis": 80, "sched": 80, "pers": 60},
-      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 4},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 4, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Wasta (connections) is infrastructure: the right Emirati sponsor or introducer changes everything.",
         "Majlis protocol: coffee and extended courtesy talk open the meeting; never rush to the pitch.",
@@ -446,7 +446,7 @@
     "Peru": {
       "region": "latin-america", "globe_cluster": "Latin America", "lewis": "multi-active",
       "meyer": {"comm": 78, "eval": 72, "lead": 75, "decide": 75, "trust": 80, "dis": 72, "sched": 82, "pers": 55},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 3, "uncertainty": 5, "long_term": 2, "indulgence": 3},
+      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 5, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Formal, hierarchical, relationship-first; the senior contact's blessing moves everything.",
         "High uncertainty avoidance: slow trust, detailed paper, repeated visits.",
@@ -456,7 +456,7 @@
     "China": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 80, "eval": 80, "lead": 80, "decide": 55, "trust": 85, "dis": 80, "sched": 60, "pers": 55},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 4, "uncertainty": 2, "long_term": 5, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 4, "uncertainty": 3, "long_term": 5, "indulgence": 2},
       "highlights": [
         "Mianzi (face) is the currency: never correct a Chinese counterpart in public, even factually.",
         "Guanxi (relational networks) is the operating system: banquets, favors and intermediaries precede terms.",
@@ -470,7 +470,7 @@
     "Hong Kong": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 80, "eval": 78, "lead": 78, "decide": 70, "trust": 72, "dis": 78, "sched": 60, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 3, "uncertainty": 2, "long_term": 4, "indulgence": 1},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 3, "long_term": 4, "indulgence": 1},
       "highlights": [
         "Chinese face-and-relationship core wrapped in Anglo deal speed: fastest contracts in the Sinosphere.",
         "Efficient, transactional surface over guanxi foundations — still relationship-gated underneath.",
@@ -480,7 +480,7 @@
     "Taiwan": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 82, "eval": 80, "lead": 80, "decide": 65, "trust": 78, "dis": 80, "sched": 60, "pers": 52},
-      "value_bands": {"hierarchy": 3, "individualism": 1, "achievement": 3, "uncertainty": 4, "long_term": 5, "indulgence": 3},
+      "value_bands": {"hierarchy": 3, "individualism": 1, "achievement": 3, "uncertainty": 3, "long_term": 5, "indulgence": 3},
       "highlights": [
         "Softer, more indirect than mainland China: extra politeness layers, slower trust, deeper loyalty once won.",
         "Consensus plus hierarchy: the boss decides after quiet alignment; give face to every senior person present.",
@@ -490,7 +490,7 @@
     "Japan": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 90, "eval": 88, "lead": 72, "decide": 25, "trust": 70, "dis": 88, "sched": 15, "pers": 50},
-      "value_bands": {"hierarchy": 3, "individualism": 3, "achievement": 5, "uncertainty": 5, "long_term": 5, "indulgence": 3},
+      "value_bands": {"hierarchy": 4, "individualism": 3, "achievement": 5, "uncertainty": 5, "long_term": 5, "indulgence": 3},
       "highlights": [
         "Strongly consensus-driven: nemawashi (root-binding) pre-aligns everyone — decisions are slow, execution instant, and a 'decided' matter is rarely reopened.",
         "Extreme high-context: the air between words carries the message; silence after your proposal is processing, not rejection.",
@@ -504,7 +504,7 @@
     "South Korea": {
       "region": "east-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 85, "eval": 82, "lead": 82, "decide": 65, "trust": 75, "dis": 85, "sched": 50, "pers": 55},
-      "value_bands": {"hierarchy": 3, "individualism": 1, "achievement": 2, "uncertainty": 5, "long_term": 5, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 5, "long_term": 5, "indulgence": 2},
       "highlights": [
         "Fastest-moving Confucian culture: ppali-ppali (hurry-hurry) pace inside a steep hierarchy — decisions come quicker than Japan, with less consensus depth.",
         "Kibun (mood/face) management: keep the atmosphere harmonious; causing a senior to lose face is fatal.",
@@ -516,7 +516,7 @@
     "India": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 75, "eval": 75, "lead": 82, "decide": 78, "trust": 80, "dis": 75, "sched": 78, "pers": 55},
-      "value_bands": {"hierarchy": 4, "individualism": 3, "achievement": 3, "uncertainty": 2, "long_term": 3, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 3, "achievement": 2, "uncertainty": 2, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Hierarchy decides: deference to the senior person is expected; skip-level pressure causes silent sabotage.",
         "Jugaad (frugal improvisation) mindset: flexibility is a virtue; the plan is a hypothesis.",
@@ -529,7 +529,7 @@
     "Pakistan": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 82, "decide": 80, "trust": 85, "dis": 75, "sched": 80, "pers": 60},
-      "value_bands": {"hierarchy": 3, "individualism": 1, "achievement": 3, "uncertainty": 4, "long_term": 3},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 4, "long_term": 3, "indulgence": 3},
       "highlights": [
         "Deeply relationship-first (host-guest ethics): tea, patience, personal trust before any term sheet.",
         "Family firms dominate: the patriarch decides; heirs execute; outsiders need a family-trusted introducer.",
@@ -540,7 +540,7 @@
     "Bangladesh": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 82, "decide": 80, "trust": 85, "dis": 75, "sched": 82, "pers": 58},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 3, "uncertainty": 3},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
         "Personal introduction networks open every door; cold outreach rarely works.",
         "Politeness overrides candor: confirm agreements in writing via a trusted local partner.",
@@ -550,7 +550,7 @@
     "Sri Lanka": {
       "region": "south-asia", "globe_cluster": "Southern Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 75, "lead": 82, "decide": 80, "trust": 85, "dis": 78, "sched": 82, "pers": 55},
-      "value_bands": {"hierarchy": 4, "individualism": 2, "achievement": 1, "uncertainty": 3},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 1, "uncertainty": 3, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Ayubowan warmth with formal British-era manners: titles (Mr/Mrs) until invited otherwise.",
         "Buddhist patience culture: unhurried meetings, indirect disagreement, gentle humor.",
@@ -560,7 +560,7 @@
     "Singapore": {
       "region": "southeast-asia", "globe_cluster": "Confucian Asia", "lewis": "reactive",
       "meyer": {"comm": 75, "eval": 78, "lead": 78, "decide": 70, "trust": 70, "dis": 78, "sched": 55, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 3, "uncertainty": 1, "long_term": 4, "indulgence": 3},
+      "value_bands": {"hierarchy": 5, "individualism": 3, "achievement": 3, "uncertainty": 2, "long_term": 4, "indulgence": 3},
       "highlights": [
         "Comfortable with new ventures yet precise about rules: quick to try new deals, strict about compliance (fines culture).",
         "Efficient, low-drama, contract-clean East-West hybrid: the easiest Asian entry point, but relationship depth still decides the big accounts.",
@@ -582,7 +582,7 @@
     "Indonesia": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 85, "lead": 85, "decide": 75, "trust": 85, "dis": 85, "sched": 82, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 3, "uncertainty": 3, "long_term": 4, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 3, "uncertainty": 3, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Pancasila consensus + musyawarah (deliberation-to-accord): meetings are long, courteous, and the decision emerges from socialization outside the room.",
         "Face (jaga muka) matters greatly: avoid a hard no; indirect channels carry the real message.",
@@ -594,7 +594,7 @@
     "Thailand": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 85, "eval": 85, "lead": 85, "decide": 80, "trust": 88, "dis": 85, "sched": 82, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 2, "uncertainty": 4, "long_term": 2, "indulgence": 3},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 4, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Kreng jai (considerate deference) silences disagreement: a Thai team will warmly agree in the room and quietly not comply after — verify through allies, not confrontation.",
         "Hierarchy with the boss as khun po (father figure): the senior person's nod matters more than the meeting's consensus.",
@@ -608,7 +608,7 @@
     "Vietnam": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 80, "lead": 82, "decide": 78, "trust": 85, "dis": 82, "sched": 80, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 2, "uncertainty": 2, "long_term": 3, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 2, "long_term": 3, "indulgence": 2},
       "highlights": [
         "Confucian hierarchy with fast-dealing energy: the boss decides, but negotiation is vigorous, patient, and daily.",
         "Relationship (quan hệ) through introducers and shared meals precedes terms; tea and toasts are contract infrastructure.",
@@ -620,7 +620,7 @@
     "Philippines": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active",
       "meyer": {"comm": 80, "eval": 78, "lead": 82, "decide": 78, "trust": 85, "dis": 82, "sched": 80, "pers": 50},
-      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 4, "uncertainty": 3, "long_term": 2, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 2, "achievement": 3, "uncertainty": 3, "long_term": 2, "indulgence": 2},
       "highlights": [
         "Hiya (shame/face) and utang na loob (debt of gratitude) are the real contract: favors create binding obligations.",
         "Pakikisama (smooth social fit): group harmony decides; the amiable consensus in the room may hide private objections surfaced later through a go-between.",
@@ -632,7 +632,7 @@
     "Laos": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active", "extrapolated": true,
       "meyer": {"comm": 88, "eval": 85, "lead": 88, "decide": 85, "trust": 90, "dis": 88, "sched": 88, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 3, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
         "Strongly relationship-first: meaningful deals rarely happen without invested personal time — multiple meals, family inquiries, patience measured in months.",
         "Noy-noy (take it easy) pace: deadlines are aspirations; pushing hard reads as disrespect, not efficiency.",
@@ -646,7 +646,7 @@
     "Cambodia": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active", "extrapolated": true,
       "meyer": {"comm": 85, "eval": 82, "lead": 85, "decide": 80, "trust": 88, "dis": 85, "sched": 85, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 3, "indulgence": 2},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 1, "indulgence": 2},
       "highlights": [
         "Gentle, formal, hierarchy-centered: Samdech/Achar titles honored; elders and monks greeted first, with a sompeah if expected.",
         "Harmony over candor: indirect refusals; use a well-connected Khmer intermediary to learn the true position.",
@@ -656,7 +656,7 @@
     "Myanmar": {
       "region": "southeast-asia", "globe_cluster": "Southeast Asia", "lewis": "multi-active", "extrapolated": true,
       "meyer": {"comm": 85, "eval": 82, "lead": 88, "decide": 85, "trust": 88, "dis": 85, "sched": 85, "pers": 50},
-      "value_bands": {"hierarchy": 4, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 2, "indulgence": 3},
+      "value_bands": {"hierarchy": 5, "individualism": 1, "achievement": 2, "uncertainty": 3, "long_term": 2, "indulgence": 3},
       "highlights": [
         "Anade (reluctance to impose) culture: nobody will tell you a hard truth to your face; decisions surface through intermediaries.",
         "Hierarchy and military-era caution: approvals concentrate at the top; process is opaque — verify everything through trusted partners.",
