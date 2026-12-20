@@ -284,8 +284,6 @@ _TASK_STEMS = [
     ("negotiat", "negotiation"), ("deal", "negotiation"), ("sales", "negotiation"),
     ("selling", "negotiation"), ("contract", "negotiation"), ("bargain", "negotiation"),
     ("partnership", "negotiation"),
-    ("meeting", "first_meeting"), ("meet", "first_meeting"), ("visit", "first_meeting"),
-    ("intro", "first_meeting"),
     ("manag", "management"), ("feedback", "management"), ("team", "management"),
     ("supervis", "management"),
     ("email", "communication"), ("e mail", "communication"), ("messag", "communication"),
@@ -296,6 +294,8 @@ _TASK_STEMS = [
     ("hiring", "hiring"), ("hire", "hiring"), ("recruit", "hiring"), ("interview", "hiring"),
     ("candidate", "hiring"),
     ("trip", "trip"), ("travel", "trip"), ("journey", "trip"),
+    ("meeting", "first_meeting"), ("meet", "first_meeting"), ("visit", "first_meeting"),
+    ("intro", "first_meeting"),
 ]
 _SHORT_STEM = 4  # stems shorter than this must match a whole word exactly
 
@@ -417,9 +417,14 @@ _ALIAS_INDEX = _build_alias_index()
 
 def _resolve_exact(norm):
     """Exact name or alias only (no fuzzy/containment). Returns canonical name or None."""
-    if norm in _NORM_INDEX:
-        return _NORM_INDEX[norm]
-    for cand in (norm, norm.replace("the ", "", 1), "the " + norm):
+    cands = [norm]
+    if norm.startswith("the "):
+        cands.append(norm[4:])
+    else:
+        cands.append("the " + norm)
+    for cand in cands:
+        if cand in _NORM_INDEX:
+            return _NORM_INDEX[cand]
         if cand in _ALIAS_INDEX:
             return _ALIAS_INDEX[cand]
     return None
@@ -471,11 +476,16 @@ def _resolve_task(raw):
     """Map free text to a task family using whole-word stems ('ideal' is not 'deal')."""
     if not isinstance(raw, str) or not raw.strip():
         return None
+    low = raw.strip().lower()
+    if low in _TASK_WEIGHTS:
+        return low
     norm = _normalize(raw)
     if not norm:
         return None
-    if norm.replace(" ", "_") in _TASK_WEIGHTS:
-        return norm.replace(" ", "_")
+    padded = " %s " % norm
+    for task in _TASK_WEIGHTS:
+        if (" %s " % task.replace("_", " ")) in padded:
+            return task
     words = norm.split()
     for stem, task in _TASK_STEMS:
         if " " in stem:
@@ -720,10 +730,10 @@ def culture_gap_analysis(args, **kwargs):
             "value_flags": value_flags,
             "synthesis": {
                 "trust_mode_host": (
-                    "relationship-based" if host_e.get("meyer", {}).get("trust", 50) > 55 else "task-based"
+                    "relationship-based" if host_e.get("meyer", {}).get("trust", 50) > 50 else "task-based"
                 ),
                 "trust_mode_home": (
-                    "relationship-based" if home_e.get("meyer", {}).get("trust", 50) > 55 else "task-based"
+                    "relationship-based" if home_e.get("meyer", {}).get("trust", 50) > 50 else "task-based"
                 ),
                 "decision_pace_host": _decision_pace(host_e),
                 "decision_pace_home": _decision_pace(home_e),
@@ -748,20 +758,27 @@ def culture_gap_analysis(args, **kwargs):
 
 # Common names for groups of countries -> region keys
 _REGION_ALIASES = {
-    "asean": ["southeast-asia"], "sea": ["southeast-asia"], "mekong": ["southeast-asia"],
-    "indochina": ["southeast-asia"],
-    "gulf": ["mena"], "gcc": ["mena"], "middle east": ["mena"], "arab": ["mena"],
-    "latam": ["latin-america"], "south america": ["latin-america"],
+    "asean": ["southeast-asia"], "sea": ["southeast-asia"],
+    "middle east": ["mena"],
+    "latam": ["latin-america"],
     "africa": ["subsaharan-africa"],
-    "scandinavia": ["nordic"], "dach": ["germanic"],
+    "scandinavia": ["nordic"],
     "english speaking": ["anglo"], "anglosphere": ["anglo"],
     "asia": ["east-asia", "southeast-asia", "south-asia"],
     "europe": ["latin-europe", "germanic", "nordic", "eastern-europe"],
 }
-# Countries that belong to a group but sit in a different playbook region
+# Specific country lists for groups that are subsets of a region or span extra countries
 _REGION_COUNTRY_EXTRAS = {
     "europe": ["United Kingdom", "Ireland"],
     "africa": ["Egypt"],
+    "north africa": ["Egypt"],
+    "south america": ["Argentina", "Brazil", "Chile", "Colombia", "Peru"],
+    "dach": ["Austria", "Germany", "Switzerland"],
+    "gulf": ["Saudi Arabia", "United Arab Emirates"],
+    "gcc": ["Saudi Arabia", "United Arab Emirates"],
+    "arab": ["Egypt", "Saudi Arabia", "United Arab Emirates"],
+    "mekong": ["Cambodia", "Laos", "Myanmar", "Thailand", "Vietnam"],
+    "indochina": ["Cambodia", "Laos", "Vietnam"],
 }
 
 
@@ -771,20 +788,21 @@ def culture_countries(args, **kwargs):
         q_flat = query.replace(" ", "")
         region_hits = set(_REGION_ALIASES.get(query, []))
         extra_names = set(_REGION_COUNTRY_EXTRAS.get(query, []))
-        exact_country = _resolve_exact(query) if query and not region_hits else None
+        exact_country = _resolve_exact(query) if query and not (region_hits or extra_names) else None
         by_region = {}
         for name in sorted(COUNTRIES):
             region = COUNTRIES[name].get("region", "other")
             if query:
+                region_title = REGIONS.get(region, {}).get("label", "").split("(")[0]
                 haystacks = (
                     _normalize(name).replace(" ", ""),
                     _normalize(region).replace(" ", ""),
-                    _normalize(REGIONS.get(region, {}).get("label", "")).replace(" ", ""),
+                    _normalize(region_title).replace(" ", ""),
                 )
                 if exact_country:
                     if name != exact_country:
                         continue
-                elif region_hits:
+                elif region_hits or extra_names:
                     if region not in region_hits and name not in extra_names:
                         continue
                 elif not any(q_flat in h for h in haystacks):

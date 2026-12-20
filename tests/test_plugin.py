@@ -521,3 +521,56 @@ class TestV110:
         trust = [g for g in out["gaps_ranked"] if g["scale"] == "trust"][0]
         assert "competence and delivery" in trust["misread_risk"]
 
+    def test_leading_article_resolves_canonical_names(self):
+        pkg = _load_pkg()
+        assert tools._resolve_exact(tools._normalize("The United States")) == "United States"
+        assert tools._resolve_exact(tools._normalize("The Philippines")) == "Philippines"
+        assert tools.resolve_country_prefix("The United States negotiation".split())[:2] == ("United States", 3)
+        assert pkg._format_slash_brief("The United States negotiation").startswith("**United States**")
+        assert pkg._format_slash_gap("The Philippines to Japan").startswith("**Philippines → Japan**")
+        for q, want in (("The United States", "United States"), ("The Philippines", "Philippines")):
+            out = json.loads(tools.culture_countries({"query": q}))
+            names = [c for r in out["regions"].values() for c in r["countries"]]
+            assert names == [want], q
+
+    def test_explicit_tasks_beat_generic_stems(self):
+        cases = {
+            "management meeting": "management",
+            "communication meeting": "communication",
+            "payment visit": "payment",
+            "business trip meeting": "trip",
+            "first_meeting": "first_meeting",
+        }
+        for text, want in cases.items():
+            assert tools._resolve_task(text) == want, text
+
+    def test_partial_country_search_does_not_match_region_label_members(self):
+        for q, want in (("singapor", ["Singapore"]), ("canad", ["Canada"])):
+            out = json.loads(tools.culture_countries({"query": q}))
+            names = [c for r in out["regions"].values() for c in r["countries"]]
+            assert names == want, q
+
+    def test_trust_synthesis_matches_pole_at_55(self):
+        for country in ("Czechia", "Hungary", "South Africa"):
+            out = json.loads(tools.culture_gap_analysis({"home_country": country, "host_country": "China"}))
+            assert out["synthesis"]["trust_mode_home"] == "relationship-based", country
+            out2 = json.loads(tools.culture_gap_analysis({"home_country": "United States", "host_country": country}))
+            assert out2["synthesis"]["trust_mode_host"] == "relationship-based", country
+
+    def test_narrow_group_aliases_return_accurate_members(self):
+        cases = {
+            "south america": {"Argentina", "Brazil", "Chile", "Colombia", "Peru"},
+            "dach": {"Austria", "Germany", "Switzerland"},
+            "gulf": {"Saudi Arabia", "United Arab Emirates"},
+            "gcc": {"Saudi Arabia", "United Arab Emirates"},
+            "arab": {"Egypt", "Saudi Arabia", "United Arab Emirates"},
+            "north africa": {"Egypt"},
+            "mekong": {"Cambodia", "Laos", "Myanmar", "Thailand", "Vietnam"},
+            "indochina": {"Cambodia", "Laos", "Vietnam"},
+        }
+        for q, want in cases.items():
+            out = json.loads(tools.culture_countries({"query": q}))
+            got = {c for r in out["regions"].values() for c in r["countries"]}
+            assert got == want, "%r -> %r (want %r)" % (q, got, want)
+
+
