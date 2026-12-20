@@ -30,8 +30,11 @@ visit, and calibrating within-country variation.
 ## Procedure
 
 ### 1. Ground the pairing in data
-Run `culture_gap_analysis` (home → host, with the task). The ranked gaps name
-where misreads will happen; the adaptation column is your action list.
+Run `culture_gap_analysis` (home → host, with the task), or `/culture-gap` in
+session. Lead with its `top_actions`; the ranked gaps name where misreads will
+happen, and `value_flags` explain deeper value differences behind them.
+Tasks include gift giving and hiring as well as negotiation, first meetings,
+management, communication, payment collection and trips.
 
 ### 2. Diagnose a stalled deal
 Map symptoms to the likely scale gap:
