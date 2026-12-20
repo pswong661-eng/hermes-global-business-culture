@@ -200,6 +200,61 @@ _GAP_MEANINGS = {
     },
 }
 
+# Same-side gaps: both cultures lean to the same pole, host further or less far.
+# Keyed by direction (host higher / lower on the 0-100 scale), so the wording is
+# relative ("more explicit than you") and holds on either side of the midpoint.
+# Each entry: (how the host differs, adaptation).
+_SAME_SIDE = {
+    "comm": {
+        "higher": ("more context-dependent than you",
+                   "Say less outright, read silences, and confirm key points privately or in a gentle written follow-up."),
+        "lower": ("more explicit than you",
+                  "State key points and deadlines more plainly than you would at home, and confirm them in writing."),
+    },
+    "eval": {
+        "higher": ("more indirect with criticism than you",
+                   "Soften negative feedback a notch further and deliver it privately."),
+        "lower": ("more direct with criticism than you",
+                  "Expect franker feedback than you are used to, and be a little more specific about problems yourself."),
+    },
+    "lead": {
+        "higher": ("more hierarchical than you",
+                   "Add a little more formality: titles, seniority order, and the senior person first."),
+        "lower": ("flatter than you",
+                  "Relax protocol a notch: engage the whole room and expect rank to matter a bit less."),
+    },
+    "decide": {
+        "higher": ("more top-down than you",
+                   "Put more effort into the main decision-maker and expect quicker verbal decisions."),
+        "lower": ("more consensus-driven than you",
+                  "Allow extra time to align each stakeholder before asking for a decision."),
+    },
+    "trust": {
+        "higher": ("more relationship-based than you",
+                   "Invest even more relationship time than you would at home before negotiating terms."),
+        "lower": ("more task-based than you",
+                  "Relationships still matter, but bring more evidence alongside them: references, data and visible follow-through."),
+    },
+    "dis": {
+        "higher": ("more harmony-seeking than you",
+                   "Tone down open debate and raise objections one-on-one."),
+        "lower": ("more open to debate than you",
+                  "Expect more open challenge than at home and engage with it on the merits."),
+    },
+    "sched": {
+        "higher": ("more flexible with time than you",
+                   "Build extra slack into schedules and confirm appointments the day before."),
+        "lower": ("more clock-driven than you",
+                  "Tighten your timekeeping: arrive early, keep to the agenda, and treat deadlines as firm."),
+    },
+    "pers": {
+        "higher": ("more principles-first than you",
+                   "Give more of the reasoning and method before your recommendation."),
+        "lower": ("more applications-first than you",
+                  "Bring your recommendation forward and keep the method shorter."),
+    },
+}
+
 # Task families -> weights per Meyer key (default 1.0)
 _TASK_WEIGHTS = {
     "negotiation": {"trust": 1.7, "decide": 1.4, "dis": 1.3, "comm": 1.2, "sched": 1.1},
@@ -605,6 +660,12 @@ def culture_gap_analysis(args, **kwargs):
                 # Templates describe a large gap; at small distances they would overstate it.
                 risk = "Positions are close (%s %d vs %d): little risk of misreading each other here." % (label, h, o)
                 adapt = "No special adaptation needed on this scale."
+            elif _pole(key, h) == _pole(key, o) and key in _SAME_SIDE:
+                # Both lean the same way: a difference of degree, not of kind. The
+                # opposite-pole templates would misstate it.
+                how, adapt = _SAME_SIDE[key][direction]
+                risk = "You both lean %s, but the host is %s (%d vs your %d). Same instincts, different intensity." % (
+                    _pole(key, o), how, o, h)
             gaps.append({
                 "scale": key,
                 "scale_label": label,

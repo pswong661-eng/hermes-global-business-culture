@@ -504,3 +504,20 @@ class TestV110:
         assert pkg._format_slash_gap("Atlantis Japan").startswith("Home country not found")
         assert pkg._format_slash_gap("x" * 5000)  # never raises, bounded
 
+    def test_same_side_gap_is_degree_not_opposite(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Japan"}))
+        trust = [g for g in out["gaps_ranked"] if g["scale"] == "trust"][0]
+        assert trust["risk"] != "LOW"
+        assert trust["misread_risk"].startswith("You both lean relationship-based trust")
+        assert "dinners do not substitute" not in trust["misread_risk"]
+        assert trust["adaptation"].startswith("Relationships still matter")
+
+    def test_same_side_entries_cover_every_scale_and_direction(self):
+        for key, *_ in tools.MEYER_SCALES:
+            assert set(tools._SAME_SIDE[key]) == {"higher", "lower"}, key
+
+    def test_cross_pole_gap_keeps_full_template(self):
+        out = json.loads(tools.culture_gap_analysis({"home_country": "Laos", "host_country": "Australia"}))
+        trust = [g for g in out["gaps_ranked"] if g["scale"] == "trust"][0]
+        assert "competence and delivery" in trust["misread_risk"]
+
