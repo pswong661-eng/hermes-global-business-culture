@@ -41,10 +41,11 @@ class TestData:
             for key, _label, _lo, _hi in tools.MEYER_SCALES:
                 assert key in meyer, "%s missing meyer.%s" % (name, key)
                 assert 0 <= meyer[key] <= 100, "%s meyer.%s out of range" % (name, key)
-            hof = entry.get("hofstede", {})
-            for key, _label in tools.HOFSTEDE_DIMS:
-                if key in hof:
-                    assert 0 <= hof[key] <= 120, "%s hofstede.%s out of range" % (name, key)
+            assert "hofstede" not in entry, "%s still carries raw hofstede scores" % name
+            bands = entry.get("value_bands", {})
+            for key in bands:
+                assert key in dict(tools.VALUE_DIMS), "%s unknown value band %s" % (name, key)
+                assert bands[key] in tools.BAND_LABELS, "%s value_bands.%s not 1-5" % (name, key)
             hl = entry.get("highlights", [])
             assert isinstance(hl, list) and len(hl) >= 3, "%s needs >=3 highlights" % name
 
@@ -188,12 +189,18 @@ class TestGap:
         out = json.loads(tools.culture_gap_analysis({"home_country": "Atlantis", "host_country": "Japan"}))
         assert "error" in out
 
-    def test_gap_hofstede_flags(self):
+    def test_gap_value_flags(self):
         out = json.loads(tools.culture_gap_analysis({"home_country": "Sweden", "host_country": "Malaysia"}))
-        dims = {f["dimension"] for f in out["hofstede_flags"]}
-        assert "pdi" in dims  # 31 -> 100
-        for f in out["hofstede_flags"]:
-            assert abs(f["delta"]) >= 25
+        dims = {f["dimension"] for f in out["value_flags"]}
+        assert "hierarchy" in dims  # low -> very high
+        for f in out["value_flags"]:
+            assert abs(f["band_delta"]) >= 2
+
+    def test_brief_value_orientation_is_banded(self):
+        out = json.loads(tools.culture_brief({"country": "Japan"}))
+        vo = out["positioning"]["value_orientation"]
+        assert vo and all(v["band"] in tools.BAND_LABELS.values() for v in vo.values())
+        assert "hofstede" not in out["positioning"]
 
     def test_gap_never_raises(self):
         out = json.loads(tools.culture_gap_analysis({}))

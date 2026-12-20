@@ -100,7 +100,10 @@ def register(ctx):
         ctx.register_skill(
             "business-culture-playbook",
             _SKILL_MD,
-            description="Deep practitioner playbook for cross-cultural business operations.",
+            description=(
+                "Practitioner playbook for cross-border deals: stalled-deal diagnosis, first visits, "
+                "negotiation prep, emails and feedback across cultures, ASEAN/frontier-market overlay."
+            ),
         )
     else:  # pragma: no cover - packaging error guard
         logger.warning("global-business-culture: bundled SKILL.md missing at %s", _SKILL_MD)

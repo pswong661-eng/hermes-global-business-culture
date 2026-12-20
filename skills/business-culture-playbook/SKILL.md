@@ -1,7 +1,7 @@
 ---
 name: business-culture-playbook
-description: "Deep practitioner playbook for cross-cultural business operations."
-version: 1.0.0
+description: "Practitioner playbook for cross-border business: diagnosing stalled deals (\"they said yes but nothing moves\", \"they went quiet after signing\"), planning a first visit or meeting abroad, preparing a negotiation, writing emails to foreign counterparts, and managing or giving feedback across cultures. Use when the user names a counterpart country or a home/host pairing, or works in ASEAN and frontier markets such as Laos, Cambodia or Myanmar. Pairs with culture_gap_analysis and culture_brief."
+version: 1.1.0
 author: Eric Wong (pswong661-eng), GiGi (Hermes Agent)
 license: MIT
 platforms: [linux, macos, windows]
@@ -42,8 +42,11 @@ Map symptoms to the likely scale gap:
 - "They went quiet after the contract" → contract-as-relationship cultures:
   the signature started the relationship, not ended it. Maintenance contact IS
   the enforcement mechanism.
-- "They haggle everything, even signed terms" → treat as normal wide-range
-  bargaining (RU, CN, IN, MENA, LatAm): anchor, concede slowly, stay warm.
+- "They keep renegotiating, even signed terms" → in many markets (for example
+  parts of Russia, China, India, the Middle East and Latin America) wider
+  opening ranges and later-stage adjustment are a common negotiating norm,
+  not bad faith. Check with your introducer, then anchor, concede slowly,
+  and stay warm. Individuals and companies vary widely.
 - "They ignore my deadlines" → scheduling gap: build 2-3x slack, confirm the
   day before, senior-to-senior nudges instead of invoice escalations.
 - "My direct feedback damaged the relationship" → evaluating gap: switch to
@@ -77,8 +80,8 @@ peers), overlay on top of the region playbook:
 
 ## Pitfalls
 
-- Never cause public loss of face to force clarity — you will get a polite yes
-  and a permanent no.
+- Never cause public loss of face to force clarity — you will likely get a polite
+  yes and a lasting no.
 - Do not apply one Western playbook everywhere; the misread comes from the GAP
   between your culture and theirs, not from their absolute position.
 - Do not mistake English fluency for cultural alignment — the smoother the

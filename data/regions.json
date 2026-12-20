@@ -77,7 +77,7 @@
       "label": "Eastern Europe (Poland, Czechia, Hungary, Romania, Russia)",
       "trust_currency": "Personal and guarded at first: proven loyalty over time. Hospitality is generous once you're inside; skepticism is the default outside.",
       "decision_path": "Top-down: the director/owner decides; formal hierarchy respected. Implementation bends around reality (improvisation is a survival skill).",
-      "communication": "Mid-high context with direct edges: pessimism-first framing, irony, reading what's unsaid. Russians negotiate in wide ranges strategically.",
+      "communication": "Mid-high context with direct edges: pessimism-first framing, irony, reading what's unsaid. Negotiators, notably in Russia, often open with wide ranges as strategy.",
       "contract": "Treated as a power snapshot: signed, but renegotiated when leverage or circumstances shift. Detail and contingencies still expected on paper.",
       "etiquette": [
         "Formal titles and surnames at first; flowers/odd-number customs if invited home",
@@ -94,8 +94,8 @@
     "east-asia": {
       "label": "East Asia (China, Japan, South Korea, Taiwan, Hong Kong)",
       "trust_currency": "Relationship-based: banquets, favors, time invested. Guanxi/kankei networks are the operating system — a warm introduction is worth a year of cold outreach.",
-      "decision_path": "Consensus beneath hierarchy: nemawashi/ringi (Japan) pre-aligns silently; China pre-aligns before the meeting; the senior person ratifies. Slow yes, fast execution, never reopened.",
-      "communication": "High context: what is NOT said carries the message. 'It is difficult' = no. Silence = processing. Save face for everyone, always.",
+      "decision_path": "Consensus beneath hierarchy: nemawashi/ringi (Japan) pre-aligns silently; China pre-aligns before the meeting; the senior person ratifies. Slow yes, fast execution, rarely reopened.",
+      "communication": "High context: what is NOT said carries the message. 'It is difficult' = no. Silence = processing. Protect everyone's face.",
       "contract": "The contract BEGINS the relationship (China: renegotiable as circumstances evolve; Japan: near-absolute once sealed).",
       "etiquette": [
         "Business cards with two hands, read respectfully, laid out by seating (Japan/Korea)",
@@ -114,7 +114,7 @@
       "label": "Southeast Asia (ASEAN: Singapore, Malaysia, Indonesia, Thailand, Vietnam, Philippines, Laos, Cambodia, Myanmar)",
       "trust_currency": "Relationship-based to the extreme: meals, family inquiries, patient time. Deals move at the speed of personal confidence, not paper.",
       "decision_path": "Hierarchical with consensus performance: the senior director/patron decides privately; meetings ratify what was already socialized. Verbal signals from the senior person outweigh written process.",
-      "communication": "High context, harmony-preserving: 'yes' means 'I hear you'; refusals arrive as silence, deflection, or 'we will try'. Kreng jai (TH), anade (MM), hiya (PH) all suppress open disagreement.",
+      "communication": "High context, harmony-preserving: 'yes' often means 'I hear you'; refusals tend to arrive as silence, deflection, or 'we will try'. Kreng jai (TH), anade (MM), hiya (PH) all suppress open disagreement.",
       "contract": "A written snapshot of a relationship: useful for alignment, but reality is renegotiated verbally as circumstances change. Keep warm contact between formal milestones.",
       "etiquette": [
         "Wai/sompeah greetings by seniority; never touch heads, never point feet (TH/KH/LA/MM)",
@@ -152,14 +152,14 @@
       "label": "Middle East & North Africa (UAE, Saudi, Egypt, Turkey, Israel*)",
       "trust_currency": "Relationship-based: majlis/coffee hospitality, extended courtesy talk, family reputation. Wasta (intercession networks) is infrastructure.",
       "decision_path": "Top-down via the senior male/patron: the decision-maker's private blessing is the decision; formal process follows informally settled reality.",
-      "communication": "High context with lavish politeness: direct refusal almost never spoken; 'insha'Allah' separates intent from dated commitment (Israel is the outlier: dugri directness).",
+      "communication": "High context with lavish politeness: direct refusal is rarely spoken; 'insha'Allah' separates intent from dated commitment (Israel is the outlier: dugri directness).",
       "contract": "Start of a relationship: terms flex as the relationship and power balance evolve; personal guarantee outranks corporate paper.",
       "etiquette": [
         "Right hand only for giving/receiving/eating",
         "Accept coffee/dates; shake the tiny cup to decline refill; praise the hospitality",
         "Dress conservatively; meetings may be interrupted by phone/visitors — flow with it",
         "Ramadan: no public eating/drinking by day, shortened hours; Friday-Saturday weekend (Gulf)",
-        "Never ask about wives/female family members"
+        "Avoid asking directly about wives or female family members unless invited"
       ],
       "taboos": [
         "Rushing the pitch before courtesy rituals complete",
