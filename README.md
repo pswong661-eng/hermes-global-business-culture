@@ -39,26 +39,36 @@ Install, then paste any of these into Hermes. Each one triggers a real tool call
 > Australian importer. Prepare me for the negotiation: where will our styles clash on
 > trust, disagreement and deadlines, and how do I adapt?
 
-Swap in any of the 57 supported economies (try Thailand, China, Vietnam, Japan), or use
-`/culture Australia first meeting` for an instant one-country brief.
+Swap in any of the 57 supported economies (try Thailand, China, Vietnam, Japan), use
+`/culture Australia first meeting` for an instant one-country brief, or
+`/culture-gap Laos Australia negotiation` for the top actions in one line.
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
 | `culture_brief(country, task?)` | Structured brief: positioning, trust currency, decision path, communication, contract treatment, etiquette, taboos, country highlights, task-specific advice. |
-| `culture_gap_analysis(home_country, host_country, task?)` | Ranked cultural distance: 8 Meyer scale gaps (delta, risk level, task-weighted), misread risk + adaptation per gap, value-orientation flags (gaps of 2+ bands), synthesis. |
-| `culture_countries(query?)` | Coverage list / search. 57 economies. |
+| `culture_gap_analysis(home_country, host_country, task?)` | **Top 3 actions** first, then ranked cultural distance: 8 Culture Map-style scale gaps (delta, risk level, task-weighted), misread risk + adaptation per gap, value-orientation flags with what each difference means, and a home-vs-host synthesis. |
+| `culture_countries(query?)` | Coverage list / search by country, region or group (`southeast asia`, `ASEAN`, `middle east`, `europe`). 57 economies. |
+
+Tasks: negotiation, first meeting, management/feedback, email/communication, payment
+collection, gift giving, hiring, business trip.
 
 Also registers:
 
-- `/culture <country> [task]` — instant in-session brief
+- `/culture <country> [task]` — instant in-session brief (`/culture South Korea negotiation`)
+- `/culture-gap <home> <host> [task]` — top actions and biggest gaps
+  (`/culture-gap Laos Australia negotiation`, `/culture-gap United States to Japan first meeting`)
 - skill `global-business-culture:business-culture-playbook` — practitioner playbook
   (stalled-deal diagnosis, first-visit sequencing, within-country calibration,
   frontier-market overlay)
 
-Common aliases resolve: USA, UK, UAE, Korea, Holland, Czech Republic, Burma, Lao PDR,
-PRC, HK, KSA, RSA, Türkiye…
+Country names resolve flexibly:
+
+- common aliases: USA, UK, UAE, Korea, Holland, Czech Republic, Burma, Lao PDR, PRC,
+  HK, KSA, RSA, Türkiye, Kampuchea, Siam…
+- ISO codes: SG, JP, TH, VN, LA, KH, MM, JPN, KOR, LAO…
+- local scripts: ລາວ, ໄທ, ไทย, កម្ពុជា, မြန်မာ, 中国, 日本, 한국, भारत…
 
 ## Install
 
@@ -79,6 +89,11 @@ Or drop the repo into `~/.hermes/plugins/global-business-culture` and restart.
   extrapolated from GLOBE-cluster neighbours and flagged `extrapolated` in output.
   Cultural data is directional orientation, not measurement; verify time-sensitive
   facts (holidays, visa rules) separately.
+
+## Upgrading
+
+See [CHANGELOG.md](CHANGELOG.md). v1.1.0 renames two output fields
+(`hofstede` → `value_orientation`, `hofstede_flags` → `value_flags`).
 
 ## Test
 
