@@ -12,9 +12,10 @@ adaptation moves — the same inputs, every time, fully offline.
 
 ## See it in action
 
-![Demo: a Lao exec preparing to negotiate with an Australian buyer — ranked cultural gaps, the misread each one causes, and what to do](assets/demo.gif)
+![Demo: a Lao exec preparing to negotiate with an Australian buyer gets ranked cultural gaps and three top actions; then /culture-gap typed with Lao and Japanese names shows top actions and value differences for Laos → Japan](assets/demo.gif)
 
-*Condensed replay of real `culture_gap_analysis` output (Laos → Australia, negotiation).*
+*Condensed replay of real v1.1.0 output: `culture_gap_analysis` (Laos → Australia, negotiation),
+then `/culture-gap ລາວ 日本 first meeting`.*
 
 ## Try these prompts
 
