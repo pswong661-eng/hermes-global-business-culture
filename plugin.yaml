@@ -1,6 +1,6 @@
 name: global-business-culture
-version: 1.0.1
-description: "Cross-cultural business intelligence: country culture briefs and home-vs-host gap analysis computed from bundled Meyer, Hofstede, GLOBE and Lewis data — offline, deterministic, no dependencies."
+version: 1.1.0
+description: "Cross-cultural business intelligence: country culture briefs and home-vs-host gap analysis computed from bundled, author-estimated cultural data — offline, deterministic, no dependencies."
 author: "Eric Wong (pswong661-eng), GiGi (Hermes Agent)"
 license: MIT
 homepage: https://github.com/pswong661-eng/hermes-global-business-culture

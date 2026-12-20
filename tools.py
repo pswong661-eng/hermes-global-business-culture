@@ -44,13 +44,15 @@ MEYER_SCALES = [
     ("pers", "Persuading", "applications-first (conclusion up front)", "principles-first (theory first)"),
 ]
 
-HOFSTEDE_DIMS = [
-    ("pdi", "Power Distance"),
-    ("idv", "Individualism"),
-    ("mas", "Achievement Orientation"),
-    ("uai", "Uncertainty Avoidance"),
-    ("lto", "Long-Term Orientation"),
-    ("ivr", "Indulgence vs Restraint"),
+# Value-orientation bands: the authors' own 1-5 estimates (not proprietary scores).
+BAND_LABELS = {1: "very low", 2: "low", 3: "medium", 4: "high", 5: "very high"}
+VALUE_DIMS = [
+    ("hierarchy", "Hierarchy acceptance"),
+    ("individualism", "Individualism"),
+    ("achievement", "Achievement drive"),
+    ("uncertainty", "Uncertainty avoidance"),
+    ("long_term", "Long-term orientation"),
+    ("indulgence", "Indulgence"),
 ]
 
 # What a large gap on each scale means when the HOST is HIGHER / LOWER than home,
@@ -316,9 +318,16 @@ def _meyer_view(name):
     return out
 
 
-def _hofstede_view(name):
+def _values_view(name):
     entry = COUNTRIES[name]
-    return dict(entry.get("hofstede", {}))
+    bands = entry.get("value_bands", {})
+    out = {}
+    for key, label in VALUE_DIMS:
+        level = bands.get(key)
+        if level is None:
+            continue
+        out[key] = {"label": label, "band": BAND_LABELS.get(level, "?"), "level": level}
+    return out
 
 
 def _region_data(name):
@@ -348,7 +357,7 @@ def culture_brief(args, **kwargs):
                 "globe_cluster": entry.get("globe_cluster", ""),
                 "lewis_type": entry.get("lewis", ""),
                 "meyer_scales": _meyer_view(name),
-                "hofstede": _hofstede_view(name),
+                "value_orientation": _values_view(name),
             },
             "trust_currency": region.get("trust_currency", ""),
             "decision_path": region.get("decision_path", ""),
@@ -429,20 +438,20 @@ def culture_gap_analysis(args, **kwargs):
             })
         gaps.sort(key=lambda g: g["ranked_gap"], reverse=True)
 
-        # Hofstede secondary flags (only meaningful large differences)
-        hof_flags = []
-        for key, label in HOFSTEDE_DIMS:
-            hv = home_e.get("hofstede", {}).get(key)
-            ov = host_e.get("hofstede", {}).get(key)
+        # Value-orientation flags: secondary, only gaps of 2+ bands are meaningful
+        value_flags = []
+        for key, label in VALUE_DIMS:
+            hv = home_e.get("value_bands", {}).get(key)
+            ov = host_e.get("value_bands", {}).get(key)
             if hv is None or ov is None:
                 continue
             d = ov - hv
-            if abs(d) < 25:
+            if abs(d) < 2:
                 continue
-            hof_flags.append({
+            value_flags.append({
                 "dimension": key, "label": label,
-                "home": hv, "host": ov, "delta": d,
-                "note": "%s: host %d vs home %d" % (label, ov, hv),
+                "home": BAND_LABELS[hv], "host": BAND_LABELS[ov], "band_delta": d,
+                "note": "%s: host %s vs home %s" % (label, BAND_LABELS[ov], BAND_LABELS[hv]),
             })
 
         headline = []
@@ -461,7 +470,7 @@ def culture_gap_analysis(args, **kwargs):
             "task": task or "general",
             "biggest_gaps": headline,
             "gaps_ranked": gaps,
-            "hofstede_flags": hof_flags,
+            "value_flags": value_flags,
             "synthesis": {
                 "trust_mode_host": (
                     "relationship-based" if host_e.get("meyer", {}).get("trust", 50) > 55 else "task-based"

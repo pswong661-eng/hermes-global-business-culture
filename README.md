@@ -2,8 +2,8 @@
 
 Cross-cultural business intelligence for Hermes Agent: **country culture briefs** and
 **home-vs-host gap analysis** computed deterministically from bundled research data —
-Meyer (The Culture Map, 8 scales), Hofstede (6 dimensions), GLOBE clusters and the
-Lewis model — plus practitioner field notes, including deep ASEAN/frontier-market
+8 Culture Map-style scales, 6 value-orientation bands, GLOBE clusters and the
+Lewis model, all encoded as the authors' own estimates, — plus practitioner field notes, including deep ASEAN/frontier-market
 coverage (Laos, Cambodia, Myanmar).
 
 This is data + arithmetic, not prompt text: the gap analysis ranks the exact scale
@@ -47,7 +47,7 @@ Swap in any of the 57 supported economies (try Thailand, China, Vietnam, Japan),
 | Tool | What it does |
 |---|---|
 | `culture_brief(country, task?)` | Structured brief: positioning, trust currency, decision path, communication, contract treatment, etiquette, taboos, country highlights, task-specific advice. |
-| `culture_gap_analysis(home_country, host_country, task?)` | Ranked cultural distance: 8 Meyer scale gaps (delta, risk level, task-weighted), misread risk + adaptation per gap, Hofstede flags ≥25, synthesis. |
+| `culture_gap_analysis(home_country, host_country, task?)` | Ranked cultural distance: 8 Meyer scale gaps (delta, risk level, task-weighted), misread risk + adaptation per gap, value-orientation flags (gaps of 2+ bands), synthesis. |
 | `culture_countries(query?)` | Coverage list / search. 57 economies. |
 
 Also registers:
@@ -89,9 +89,17 @@ hermes plugins doctor . --ci
 
 ## Data provenance & license
 
-Scale positions distilled from Erin Meyer, *The Culture Map* (PublicAffairs, 2014);
-Geert Hofstede Insights country scores; GLOBE leadership clusters; Richard Lewis
-culture-type model — encoded as approximate positions by the authors. Practitioner
-notes from field work in Southeast Asian and frontier markets.
+Scale positions and value bands are the authors' own approximate estimates. They draw
+on published cross-cultural research (Erin Meyer, *The Culture Map*, PublicAffairs,
+2014; the GLOBE leadership studies; Richard Lewis's culture-type model; and the wider
+value-dimension literature) plus practitioner field work in Southeast Asian and
+frontier markets. The value-orientation layer uses five bands (very low to very high)
+rather than numeric scores, and does not reproduce any proprietary country scores.
+
+This plugin is independent and is not affiliated with, sponsored by, or endorsed by
+Erin Meyer, Hofstede Insights, the GLOBE project, or Richard Lewis Communications.
+
+Cultural tendencies describe groups, not individuals. Use them as a starting
+hypothesis and adjust to the people in front of you.
 
 MIT © Eric Wong (pswong661-eng)

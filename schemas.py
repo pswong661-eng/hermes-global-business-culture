@@ -5,7 +5,7 @@ CULTURE_BRIEF = {
     "description": (
         "Generate a structured business-culture brief for a country: how trust is built, how decisions "
         "are really made, how contracts and time are treated, communication style, etiquette and taboos. "
-        "Computed from bundled Meyer (Culture Map 8 scales), Hofstede (6 dimensions), GLOBE cluster and "
+        "Computed from bundled author-estimated data: 8 Culture Map-style scales, 6 value-orientation bands, GLOBE cluster and "
         "Lewis model data plus practitioner notes. Use before any cross-border negotiation, first meeting, "
         "management action, email to foreign counterparts, or when a cross-cultural deal stalls."
     ),
@@ -33,7 +33,7 @@ CULTURE_GAP_ANALYSIS = {
     "name": "culture_gap_analysis",
     "description": (
         "Compute the cultural distance between YOUR home country and a HOST country across the 8 Meyer "
-        "scales and 6 Hofstede dimensions: ranked biggest gaps, the misread risk each gap creates, and "
+        "scales and 6 value-orientation bands: ranked biggest gaps, the misread risk each gap creates, and "
         "concrete adaptation moves. Deterministic arithmetic over research data — this is the tool that "
         "prevents 'they said yes but nothing moves' failures. Use whenever you (or your user) will "
         "interact across cultures: negotiating, managing, selling, or writing to another country."
